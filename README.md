@@ -17,3 +17,4 @@ RangedFactory, CavalryFactory не реализованы, т.к. в данно�
 
 
 
+класс TileField реализует требование к TerrainMap (матрица клеток + доступ по координатам)

@@ -1,17 +1,17 @@
 package tau.game.field.terrain;
 
-import tau.game.units.UnitsType;
+import tau.game.units.UnitType;
 
 public class Mountains implements Terrain {
-    public boolean isPassable(UnitsType type) {
-        return type == UnitsType.SCOUT;
+    public boolean isPassable(UnitType type) {
+        return type == UnitType.SCOUT;
     }
 
-    public double getSpeedModifier(UnitsType type) {
+    public double getSpeedModifier(UnitType type) {
         return 0.2;
     }
 
-    public double getDefenseBonus(UnitsType type) {
+    public double getDefenseBonus(UnitType type) {
         return 1.8;
     }
 }

@@ -1,7 +1,5 @@
 package tau.game.field;
 
-import tau.game.field.terrain.Flat;
-import tau.game.field.terrain.Forest;
 import tau.game.util.GameFieldIterator;
 import tau.game.attribute.Move;
 import tau.game.units.Unit;
@@ -11,37 +9,21 @@ import java.util.ArrayList;
 import java.util.Iterator;
 
 public class GameField implements Iterable<Unit> {
-    private int width;
-    private int height;
     private int maxUnits;
 
     private ArrayList<Unit> units;
-    public Tile[][] tiles;
+    private TileField tiles;
 
     public GameField(int width, int height) {
         if (width < 0 || height < 0) {
             System.out.println("Error: width or height is not available.");
             return;
         }
-        this.width = width;
-        this.height = height;
         this.maxUnits = width * height;
         this.units = new ArrayList<Unit>();
 
-        this.tiles = new Tile[height][width];
-        for (int y = 0; y < height; y++) {
-            for (int x = 0; x < width; x++) {
-                tiles[y][x] = new Tile(null, new Flat());
-            }
-        }
-    }
+        this.tiles = new TileField(width, height);
 
-    public int getWidth() {
-        return width;
-    }
-
-    public int getHeight() {
-        return height;
     }
 
     public void addUnit(UnitFactory factory, int x, int y) {
@@ -50,7 +32,7 @@ public class GameField implements Iterable<Unit> {
         }
         Unit unit = factory.createUnit(x, y);
         units.add(unit);
-        tiles[y][x].setUnit(unit);
+        tiles.getTile(x, y).setUnit(unit);
     }
 
     public Unit getUnit(int index) {
@@ -58,22 +40,34 @@ public class GameField implements Iterable<Unit> {
     }
 
     public Unit getUnit(int x, int y) {
-        return tiles[y][x].getUnit();
+        return tiles.getTile(x, y).getUnit();
+    }
+
+    public TileField getTiles() {
+        return tiles;
+    }
+
+    public int getWidth() {
+        return tiles.getWidth();
+    }
+
+    public int getHeight() {
+        return tiles.getHeight();
     }
 
     public void removeUnit(int index) {
         Unit unit = units.get(index);
         if (unit != null) {
             units.remove(unit);
-            tiles[unit.getY()][unit.getX()].setUnit(null);
+            tiles.getTile(unit.getX(), unit.getY()).setUnit(null);
         }
     }
 
     public void removeUnit(int x, int y) {
-        Unit unit = tiles[y][x].getUnit();
+        Unit unit = tiles.getTile(x, y).getUnit();
         if (unit != null) {
             units.remove(unit);
-            tiles[y][x].setUnit(null);
+            tiles.getTile(x, y).setUnit(null);
         }
     }
 
@@ -82,47 +76,49 @@ public class GameField implements Iterable<Unit> {
         int speed = moveUnit.getSpeed();
         int x = unit.getX();
         int y = unit.getY();
+        int width = tiles.getWidth();
+        int height = tiles.getHeight();
 
-        Unit temporaryRef = tiles[y][x].getUnit();
-        tiles[y][x].setUnit(null);
+        Unit temporaryRef = tiles.getTile(x, y).getUnit();
+        tiles.getTile(x, y).setUnit(null);
         switch (moveUnit.getDirection()) {
             case UP -> {
                 if (y + speed > height - 1) {
-                    tiles[height - 1][x].setUnit(temporaryRef);
+                    tiles.getTile(x, height - 1).setUnit(temporaryRef);
                     unit.setY(height - 1);
                 }
                 else {
-                    tiles[y + speed][x].setUnit(temporaryRef);
+                    tiles.getTile(x, y + speed).setUnit(temporaryRef);
                     unit.setY(y + speed);
                 }
             }
             case DOWN -> {
                 if (y - speed < 0) {
-                    tiles[0][x].setUnit(temporaryRef);
+                    tiles.getTile(x, 0).setUnit(temporaryRef);
                     unit.setY(0);
                 }
                 else {
-                    tiles[y - speed][x].setUnit(temporaryRef);
+                    tiles.getTile(x, y - speed).setUnit(temporaryRef);
                     unit.setY(y - speed);
                 }
             }
             case LEFT -> {
                 if (x - speed < 0) {
-                    tiles[y][0].setUnit(temporaryRef);
+                    tiles.getTile(0, y).setUnit(temporaryRef);
                     unit.setX(0);
                 }
                 else {
-                    tiles[y][x - speed].setUnit(temporaryRef);
+                    tiles.getTile(x - speed, y).setUnit(temporaryRef);
                     unit.setX(x - speed);
                 }
             }
             case RIGHT -> {
                 if (x + speed > width - 1) {
-                    tiles[y][width - 1].setUnit(temporaryRef);
+                    tiles.getTile(width - 1, y).setUnit(temporaryRef);
                     unit.setX(width - 1);
                 }
                 else {
-                    tiles[y][x + speed].setUnit(temporaryRef);
+                    tiles.getTile(x + speed, y).setUnit(temporaryRef);
                     unit.setX(x + speed);
                 }
             }
@@ -130,17 +126,13 @@ public class GameField implements Iterable<Unit> {
     }
 
     public GameField copyGameField() {
-        GameField newField = new GameField(width, height);
+        GameField newField = new GameField(tiles.getWidth(), tiles.getHeight());
 
         for (Unit unit : this.units) {
             newField.units.add(unit.clone());
         }
 
-        for (int y = 0; y < height; y++) {
-            for (int x = 0; x < width; x++) {
-                newField.tiles[y][x] = tiles[y][x].clone();
-            }
-        }
+        newField.tiles = this.tiles.copy(this.getTiles());
 
         return newField;
     }
@@ -155,12 +147,7 @@ public class GameField implements Iterable<Unit> {
 
     public void clear() {
         units.clear();
-
-        for (int y = 0; y < height; y++) {
-            for (int x = 0; x < width; x++) {
-                tiles[y][x] = null;
-            }
-        }
+        tiles.clear();
     }
 
     @Override

@@ -1,12 +1,18 @@
 package tau.game.units.cavalry;
 
+import tau.game.attribute.Move;
 import tau.game.units.Unit;
-import tau.game.units.UnitsType;
+import tau.game.units.UnitType;
 
 public class Horseman extends Cavalry {
     public Horseman(int x, int y) {
         super(x, y);
     }
+
+    public Horseman(int x, int y, int attack, int armor, int health, Move move) {
+        super(x, y, attack, armor, health, move);
+    }
+
     @Override
     public void attack(Unit enemy) {
         System.out.println("Horseman is attacking");
@@ -19,12 +25,12 @@ public class Horseman extends Cavalry {
 
     @Override
     public Unit clone() {
-        return new Horseman(this.x, this.y);
+        return new Horseman(this.x, this.y, attack.getAmount(), armor.getAmount(), health.getAmount(), move.copy());
     }
 
     @Override
-    public UnitsType getType() {
-        return UnitsType.HORSEMAN;
+    public UnitType getType() {
+        return UnitType.HORSEMAN;
     }
 
     @Override

@@ -12,6 +12,14 @@ public class Move {
         this.speed = speed;
     }
 
+    public Move(int speed) {
+        if (speed < 0) {
+            throw new IllegalArgumentException("The value of the speed is < 0");
+        }
+        this.direction = Direction.DOWN;
+        this.speed = speed;
+    }
+
     public Direction getDirection() {
         return direction;
     }
@@ -20,4 +28,7 @@ public class Move {
         return speed;
     }
 
+    public Move copy() {
+        return new Move(direction, speed);
+    }
 }

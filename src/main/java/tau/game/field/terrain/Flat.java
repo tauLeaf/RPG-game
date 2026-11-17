@@ -1,17 +1,17 @@
 package tau.game.field.terrain;
 
-import tau.game.units.UnitsType;
+import tau.game.units.UnitType;
 
 public class Flat implements Terrain {
-    public boolean isPassable(UnitsType type) {
+    public boolean isPassable(UnitType type) {
         return true;
     }
 
-    public double getSpeedModifier(UnitsType type) {
+    public double getSpeedModifier(UnitType type) {
         return 1.0;
     }
 
-    public double getDefenseBonus(UnitsType type) {
+    public double getDefenseBonus(UnitType type) {
         return 1.0;
     }
 }

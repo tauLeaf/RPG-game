@@ -1,9 +1,9 @@
 package tau.game.field.terrain;
 
-import tau.game.units.UnitsType;
+import tau.game.units.UnitType;
 
 public interface Terrain {
-    boolean isPassable(UnitsType type);
-    double getSpeedModifier(UnitsType type);
-    double getDefenseBonus(UnitsType type);
+    boolean isPassable(UnitType type);
+    double getSpeedModifier(UnitType type);
+    double getDefenseBonus(UnitType type);
 }

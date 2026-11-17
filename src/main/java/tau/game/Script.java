@@ -95,6 +95,7 @@ public class Script {
         GameFieldDraw.drawField(field);
 
         GameFieldIterator iterator = new GameFieldIterator(field);
+        iterator.next();
         int i = 0;
         while (iterator.hasNext()) {
             if (i == 1) {

@@ -1,5 +1,5 @@
 package tau.game.units;
 
-public enum UnitsType {
+public enum UnitType {
     SWORDSMAN, IRONCLAD, CROSSBOWMAN, SCOUT, CHARIOT, HORSEMAN
 }

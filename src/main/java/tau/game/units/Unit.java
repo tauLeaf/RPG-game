@@ -8,6 +8,7 @@ public abstract class Unit {
     protected Attack attack;
     protected Move move;
     protected int id;
+    private static int idGenerate = 0;
 
     protected int x;
     protected int y;
@@ -15,6 +16,7 @@ public abstract class Unit {
     public Unit(int x, int y) {
         this.x = x;
         this.y = y;
+        this.id = ++idGenerate;
     }
 
     public Health getHealth() {
@@ -55,5 +57,9 @@ public abstract class Unit {
 
     public abstract Unit clone();
 
-    public abstract UnitsType getType();
+    public abstract UnitType getType();
+
+    public int getId() {
+        return id;
+    }
 }

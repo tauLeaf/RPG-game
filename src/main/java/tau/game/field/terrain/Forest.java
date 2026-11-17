@@ -1,17 +1,17 @@
 package tau.game.field.terrain;
 
-import tau.game.units.UnitsType;
+import tau.game.units.UnitType;
 
 public class Forest implements Terrain {
-    public boolean isPassable(UnitsType type) {
-        return type != UnitsType.CHARIOT;
+    public boolean isPassable(UnitType type) {
+        return type != UnitType.CHARIOT;
     }
 
-    public double getSpeedModifier(UnitsType type) {
+    public double getSpeedModifier(UnitType type) {
         return 0.5;
     }
 
-    public double getDefenseBonus(UnitsType type) {
+    public double getDefenseBonus(UnitType type) {
         return 1.7;
     }
 }

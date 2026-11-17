@@ -1,12 +1,18 @@
 package tau.game.units.cavalry;
 
+import tau.game.attribute.Move;
 import tau.game.units.Unit;
-import tau.game.units.UnitsType;
+import tau.game.units.UnitType;
 
 public class Chariot extends Cavalry {
     public Chariot(int x, int y) {
         super(x, y);
     }
+
+    public Chariot(int x, int y, int attack, int armor, int health, Move move) {
+        super(x, y, attack, armor, health, move);
+    }
+
     @Override
     public void attack(Unit enemy) {
         System.out.println("Chariot is attacking");
@@ -19,12 +25,12 @@ public class Chariot extends Cavalry {
 
     @Override
     public Unit clone() {
-        return new Chariot(this.x, this.y);
+        return new Chariot(this.x, this.y, attack.getAmount(), armor.getAmount(), health.getAmount(), move.copy());
     }
 
     @Override
-    public UnitsType getType() {
-        return UnitsType.CHARIOT;
+    public UnitType getType() {
+        return UnitType.CHARIOT;
     }
 
     @Override

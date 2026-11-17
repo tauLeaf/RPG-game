@@ -7,5 +7,7 @@ public abstract class NeutralObject {
     получает +атаку, лучник – +дальность, маг – +ману). Разные алгоритмы взаимодействия инкапсулированы в
     стратегиях, которые выбираются в зависимости от типа юнита.
      */
-    public abstract void interact();
+    public abstract void applyDiscount();
+    public abstract void assignDelivery();
+    public abstract void applyEffect();
 }

@@ -1,13 +1,18 @@
 package tau.game.units.ranged;
 
+import tau.game.attribute.Move;
 import tau.game.units.Unit;
-import tau.game.units.UnitsType;
-import tau.game.units.cavalry.Chariot;
+import tau.game.units.UnitType;
 
 public class Crossbowman extends RangedUnit {
     public Crossbowman(int x, int y) {
         super(x, y);
     }
+
+    public Crossbowman(int x, int y, int attack, int armor, int health, Move move) {
+        super(x, y, attack, armor, health, move);
+    }
+
     @Override
     public void attack(Unit enemy) {
         System.out.println("Crossbowman is attacking");
@@ -20,12 +25,12 @@ public class Crossbowman extends RangedUnit {
 
     @Override
     public Unit clone() {
-        return new Crossbowman(this.x, this.y);
+        return new Crossbowman(this.x, this.y, attack.getAmount(), armor.getAmount(), health.getAmount(), move.copy());
     }
 
     @Override
-    public UnitsType getType() {
-        return UnitsType.CROSSBOWMAN;
+    public UnitType getType() {
+        return UnitType.CROSSBOWMAN;
     }
 
     @Override

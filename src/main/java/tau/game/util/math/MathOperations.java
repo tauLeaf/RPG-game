@@ -30,7 +30,7 @@ public class MathOperations {
         int width = field.getWidth();
         int height = field.getHeight();
 
-        Tile[][] tiles = field.tiles;
+        Tile[][] tiles = field.getTiles().getTiles();
         boolean[][] checkedTiles = new boolean[height][width];
 
         Point[][] paths = new Point[height][width];

@@ -2,7 +2,7 @@ package tau.game.units.infantry;
 
 import tau.game.attribute.*;
 import tau.game.units.Unit;
-import tau.game.units.UnitsType;
+import tau.game.units.UnitType;
 
 public class Swordsman extends Infantry {
     public Swordsman(int x, int y) {
@@ -12,6 +12,10 @@ public class Swordsman extends Infantry {
         armor = new Armor(3);
         health = new Health(100);
         move = new Move(Direction.UP, 2);
+    }
+
+    public Swordsman(int x, int y, int attack, int armor, int health, Move move) {
+        super(x, y, attack, armor, health, move);
     }
 
     @Override
@@ -34,12 +38,12 @@ public class Swordsman extends Infantry {
 
     @Override
     public Unit clone() {
-        return new Swordsman(this.x, this.y);
+        return new Swordsman(this.x, this.y, attack.getAmount(), armor.getAmount(), health.getAmount(), move.copy());
     }
 
     @Override
-    public UnitsType getType() {
-        return UnitsType.SWORDSMAN;
+    public UnitType getType() {
+        return UnitType.SWORDSMAN;
     }
 
     @Override
