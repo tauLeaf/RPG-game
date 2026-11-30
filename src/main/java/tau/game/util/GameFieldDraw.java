@@ -1,11 +1,10 @@
 package tau.game.util;
 
-import tau.game.field.GameField;
+import tau.game.field.GameController;
 import tau.game.field.Tile;
-import tau.game.field.terrain.Flat;
-import tau.game.field.terrain.Forest;
-import tau.game.field.terrain.Hill;
-import tau.game.field.terrain.Mountains;
+import tau.game.field.objects.*;
+import tau.game.field.terrain.*;
+import tau.game.units.UnitType;
 import tau.game.units.cavalry.Chariot;
 import tau.game.units.cavalry.Horseman;
 import tau.game.units.infantry.Ironclad;
@@ -14,37 +13,49 @@ import tau.game.units.ranged.Crossbowman;
 import tau.game.units.ranged.Scout;
 
 public class GameFieldDraw {
+    public static int TILE_TYPE_COUNT = UnitType.values().length + TerrainType.values().length
+            + NeutralObjectType.values().length;
 
-    public GameFieldDraw() {
-
-    }
-
-    public static void drawField(GameField field) {
-        int width = field.getTiles().getWidth();
-        int height = field.getTiles().getHeight();
+    public static void drawField(GameController gameController) {
+        int width = gameController.getField().getWidth();
+        int height = gameController.getField().getHeight();
+        int numberMapLegend = 0;
 
         for (int x = width + 2; x > 0; x--) {
             System.out.print("X  ");
         }
-        System.out.println();
+        drawMapLegend(++numberMapLegend);
 
         for (int y = height - 1; y >= 0; y--) {
             System.out.print("✕");
             for (int x = 0; x < width; x++) {
-                drawTile(field.getTiles().getTile(x, y));
+                drawTile(gameController.getField().getTile(x, y));
             }
-            System.out.println("  ✕");
+            System.out.print("  ✕  ");
+
+            drawMapLegend(++numberMapLegend);
         }
 
         for (int x = width + 2; x > 0; x--) {
             System.out.print("X  ");
         }
+        drawMapLegend(++numberMapLegend);
+
+        if (height < TILE_TYPE_COUNT) {
+            for (int y = TILE_TYPE_COUNT - height; y > 1; y--) {
+                System.out.print(" ".repeat(width*3 + 2*3));
+                drawMapLegend(++numberMapLegend);
+            }
+        }
         System.out.println("\n");
+//        System.out.println("\n<" + "-".repeat(80) + ">\n");
     }
 
-    //TODO: change to SOLID pattern
     public static void drawTile(Tile tile) {
-        if (tile.getUnit() != null) {
+        if (tile.getBase() != null) {
+            System.out.print("\u001B[31m" + "  B" + "\u001B[0m");
+        }
+        else if (tile.getUnit() != null) {
             switch (tile.getUnit()) {
                 case Swordsman swordsman -> System.out.print("\u001B[31m" + "  S" + "\u001B[0m");
                 case Ironclad ironclad -> System.out.print("\u001B[31m" + "  I" + "\u001B[0m");
@@ -55,6 +66,15 @@ public class GameFieldDraw {
                 default -> System.out.print("   ");
             }
         }
+        else if (tile.getNeutralObjectAt() != null) {
+            switch (tile.getNeutralObjectAt()) {
+                case Artifact artifact -> System.out.print("\u001B[33m" + "  @" + "\u001B[0m");
+                case Camp camp -> System.out.print("\u001B[33m" + "  =" + "\u001B[0m");
+                case Cart cart -> System.out.print("\u001B[33m" + "  <" + "\u001B[0m");
+                case Resource resource -> System.out.print("\u001B[33m" + "  +" + "\u001B[0m");
+                default -> System.out.print("   !");
+            }
+        }
         else {
             switch (tile.getTerrain()) {
                 case Flat flat -> System.out.print("  -");
@@ -62,6 +82,30 @@ public class GameFieldDraw {
                 case Hill hill -> System.out.print("\u001B[37m" + "  ^" + "\u001B[0m");
                 case Mountains mountains -> System.out.print("\u001B[37m" + "  /" + "\u001B[0m");
                 default -> System.out.print("   !");
+            }
+        }
+    }
+
+    public static void drawMapLegend(int numberMapLegend) {
+        System.out.print(" ".repeat(8));
+        switch (numberMapLegend) {
+            case 1 -> System.out.println("- -- flat terrain");
+            case 2 -> System.out.println("* -- forest terrain");
+            case 3 -> System.out.println("^ -- hill terrain");
+            case 4 -> System.out.println("/ -- mountain terrain");
+            case 5 -> System.out.println("B -- base");
+            case 6 -> System.out.println("S -- swordsman");
+            case 7 -> System.out.println("I -- ironclad");
+            case 8 -> System.out.println("C -- crossbowman");
+            case 9 -> System.out.println("u -- scout");
+            case 10 -> System.out.println("a -- chariot");
+            case 11 -> System.out.println("H -- horseman");
+            case 12 -> System.out.println("@ -- artifact");
+            case 13 -> System.out.println("= -- camp");
+            case 14 -> System.out.println("< -- cart");
+            case 15 -> System.out.println("+ -- resource");
+            default -> {
+                System.out.println();
             }
         }
     }

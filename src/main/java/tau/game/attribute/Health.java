@@ -14,14 +14,14 @@ public class Health {
         return amount;
     }
 
-    public void increase(int amount) {
+    public void increaseAmount(int amount) {
         if (amount < 0) {
             throw new IllegalArgumentException("The value of the increase amount is < 0");
         }
         this.amount += amount;
     }
 
-    public void decrease(int amount) {
+    public void decreaseAmount(int amount) {
         if (amount < 0) {
             throw new IllegalArgumentException("The value of the decrease amount is < 0");
         }

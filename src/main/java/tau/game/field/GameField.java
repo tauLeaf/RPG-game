@@ -1,153 +1,255 @@
 package tau.game.field;
 
-import tau.game.util.GameFieldIterator;
-import tau.game.attribute.Move;
+import tau.game.attribute.Direction;
+import tau.game.field.objects.NeutralObject;
+import tau.game.field.terrain.Flat;
+import tau.game.field.terrain.Terrain;
+import tau.game.field.terrain.TerrainProxy;
 import tau.game.units.Unit;
-import tau.game.units.UnitFactory;
+import tau.game.units.UnitType;
+import tau.game.util.GameFieldIterator;
 
 import java.util.ArrayList;
 import java.util.Iterator;
+import java.util.List;
 
 public class GameField implements Iterable<Unit> {
-    private int maxUnits;
+    private int width;
+    private int height;
+    private List<Unit> units;
+    private Base base;
+    private Tile[][] tiles;
 
-    private ArrayList<Unit> units;
-    private TileField tiles;
+    public GameField(Tile[][] tiles) {
+        this.tiles = tiles;
+    }
 
     public GameField(int width, int height) {
-        if (width < 0 || height < 0) {
-            System.out.println("Error: width or height is not available.");
-            return;
+        this.width = width;
+        this.height = height;
+        tiles = new Tile[height][width];
+
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                tiles[y][x] = new Tile(null, new Flat());
+            }
         }
-        this.maxUnits = width * height;
-        this.units = new ArrayList<Unit>();
 
-        this.tiles = new TileField(width, height);
-
-    }
-
-    public void addUnit(UnitFactory factory, int x, int y) {
-        if (units.size() == maxUnits) {
-            throw new IllegalStateException("Error: Unit limit exceeded");
-        }
-        Unit unit = factory.createUnit(x, y);
-        units.add(unit);
-        tiles.getTile(x, y).setUnit(unit);
-    }
-
-    public Unit getUnit(int index) {
-        return units.get(index);
-    }
-
-    public Unit getUnit(int x, int y) {
-        return tiles.getTile(x, y).getUnit();
-    }
-
-    public TileField getTiles() {
-        return tiles;
+        units = new ArrayList<>();
     }
 
     public int getWidth() {
-        return tiles.getWidth();
+        return width;
     }
 
     public int getHeight() {
-        return tiles.getHeight();
+        return height;
     }
 
-    public void removeUnit(int index) {
-        Unit unit = units.get(index);
-        if (unit != null) {
-            units.remove(unit);
-            tiles.getTile(unit.getX(), unit.getY()).setUnit(null);
+    public Unit getUnit(int id) {
+        for (Unit unit : units) {
+            if (unit.getId() == id) {
+                return unit;
+            }
+        }
+        throw new IllegalArgumentException("Unit has not found");
+    }
+
+    public Unit getUnit(int x, int y) {
+        return tiles[y][x].getUnit();
+    }
+
+    public Tile getTile(int x, int y) {
+        if (x < 0 || x >= width || y < 0 || y >= height) {
+            throw new IllegalArgumentException("x, y are out of boundaries");
+        }
+        return tiles[y][x];
+    }
+
+    public Tile[][] getTiles() {
+        return tiles;
+    }
+
+    public Terrain getTerrainProxy(int x, int y) {
+        return new TerrainProxy(tiles[y][x].getTerrain());
+    }
+
+    public NeutralObject getNeutralObjectAt(int x, int y) {
+        if (x < 0 || x >= width || y < 0 || y >= height) {
+            throw new IllegalArgumentException("x, y are out of boundaries");
+        }
+        return tiles[y][x].getNeutralObjectAt();
+    }
+
+    public void setNeutralObjectAt(NeutralObject object, int x, int y) {
+        if (x < 0 || x >= width || y < 0 || y >= height) {
+            throw new IllegalArgumentException("x, y are out of boundaries");
+        }
+        tiles[y][x].setObject(object);
+    }
+
+    public void setTile(Tile tile, int x, int y) {
+        if (x >= width || x < 0 || y >= height || y < 0) {
+            throw new IndexOutOfBoundsException("x,y in setTitle is not allow");
+        }
+        tiles[y][x] = tile;
+    }
+
+    public Base createBase(int x, int y) {
+        if (x >= width || x < 0 || y >= height || y < 0) {
+            throw new IndexOutOfBoundsException("x,y in createBase is not allow");
+        }
+        base = new Base(x, y);
+        tiles[y][x].setBase(base);
+        return base;
+    }
+
+    public Unit createUnit(UnitType type, int x, int y) {
+        Unit unit = base.createUnit(type, x, y);
+        units.add(unit);
+        tiles[y][x].setUnit(unit);
+
+        return unit;
+    }
+
+    public void removeUnit(int id) {
+        for (Unit unit : units) {
+            if (unit.getId() == id) {
+                tiles[unit.getY()][unit.getX()].setUnit(null);
+
+                base.removeUnit(id);
+                units.remove(unit);
+                return;
+            }
         }
     }
 
     public void removeUnit(int x, int y) {
-        Unit unit = tiles.getTile(x, y).getUnit();
+        Unit unit = tiles[y][x].getUnit();
         if (unit != null) {
             units.remove(unit);
-            tiles.getTile(x, y).setUnit(null);
+            tiles[y][x].setUnit(null);
         }
     }
 
-    public void moveUnit(Unit unit) {
-        Move moveUnit = unit.getMove();
-        int speed = moveUnit.getSpeed();
+    public boolean moveUnit(Unit unit, Direction direction) {
+        int speed = unit.getSpeed();
         int x = unit.getX();
         int y = unit.getY();
-        int width = tiles.getWidth();
-        int height = tiles.getHeight();
+        Terrain terrain;
 
-        Unit temporaryRef = tiles.getTile(x, y).getUnit();
-        tiles.getTile(x, y).setUnit(null);
-        switch (moveUnit.getDirection()) {
+        Unit temporaryRef = unit;
+        tiles[y][x].setUnit(null);
+        switch (direction) {
             case UP -> {
-                if (y + speed > height - 1) {
-                    tiles.getTile(x, height - 1).setUnit(temporaryRef);
-                    unit.setY(height - 1);
-                }
-                else {
-                    tiles.getTile(x, y + speed).setUnit(temporaryRef);
-                    unit.setY(y + speed);
+                if (y < height - 1) {
+                    terrain = getTerrainProxy(x, y + 1);
+
+                    if (terrain.isPassable(unit.getType())) {
+                        speed = (int) (speed * terrain.getSpeedModifier(unit.getType()));
+
+                        if (speed > 0) {
+                            tiles[y + 1][x].setUnit(temporaryRef);
+                            unit.setY(y + 1);
+
+                            unit.setSpeed(--speed);
+                            System.out.println(unit + " переместился из " + "(" + unit.getX() +
+                                    ", " + (unit.getY() - 1) + ")" + " в " + "(" + (unit.getX()) +
+                                    ", " + unit.getY() + ")");
+                            return true;
+                        }
+                    }
                 }
             }
             case DOWN -> {
-                if (y - speed < 0) {
-                    tiles.getTile(x, 0).setUnit(temporaryRef);
-                    unit.setY(0);
-                }
-                else {
-                    tiles.getTile(x, y - speed).setUnit(temporaryRef);
-                    unit.setY(y - speed);
+                if (y > 0) {
+                    terrain = getTerrainProxy(x, y - 1);
+
+                    if (terrain.isPassable(unit.getType())) {
+                        speed = (int) (speed * terrain.getSpeedModifier(unit.getType()));
+
+                        if (speed > 0) {
+                            tiles[y - 1][x].setUnit(temporaryRef);
+                            unit.setY(y - 1);
+
+                            unit.setSpeed(--speed);
+                            System.out.println(unit + " переместился из " + "(" + unit.getX() +
+                                    ", " + (unit.getY() + 1) + ")" + " в " + "(" + (unit.getX()) +
+                                    ", " + unit.getY() + ")");
+                            return true;
+                        }
+                    }
                 }
             }
             case LEFT -> {
-                if (x - speed < 0) {
-                    tiles.getTile(0, y).setUnit(temporaryRef);
-                    unit.setX(0);
-                }
-                else {
-                    tiles.getTile(x - speed, y).setUnit(temporaryRef);
-                    unit.setX(x - speed);
+                if (x > 0) {
+                    terrain = getTerrainProxy(x - 1, y);
+
+                    if (terrain.isPassable(unit.getType())) {
+                        speed = (int) (speed * terrain.getSpeedModifier(unit.getType()));
+
+                        if (speed > 0) {
+                            tiles[y][x - 1].setUnit(temporaryRef);
+                            unit.setX(x - 1);
+
+                            unit.setSpeed(--speed);
+                            System.out.println(unit + " переместился из " + "(" + (unit.getX() + 1) +
+                                    ", " + unit.getY() + ")" + " в " + "(" + (unit.getX()) +
+                                    ", " + unit.getY() + ")");
+                            return true;
+                        }
+                    }
                 }
             }
             case RIGHT -> {
-                if (x + speed > width - 1) {
-                    tiles.getTile(width - 1, y).setUnit(temporaryRef);
-                    unit.setX(width - 1);
-                }
-                else {
-                    tiles.getTile(x + speed, y).setUnit(temporaryRef);
-                    unit.setX(x + speed);
+                if (x < width - 1) {
+                    terrain = getTerrainProxy(x + 1, y);
+
+                    if (terrain.isPassable(unit.getType())) {
+                        speed = (int) (speed * terrain.getSpeedModifier(unit.getType()));
+
+                        if (speed > 0) {
+                            tiles[y][x + 1].setUnit(temporaryRef);
+                            unit.setX(x + 1);
+
+                            unit.setSpeed(--speed);
+                            System.out.println(unit + " переместился из " + "(" + (unit.getX() - 1) +
+                                    ", " + unit.getY() + ")" + " в " + "(" + (unit.getX()) +
+                                    ", " + unit.getY() + ")");
+                            return true;
+                        }
+                    }
                 }
             }
         }
-    }
+        tiles[y][x].setUnit(temporaryRef);
 
-    public GameField copyGameField() {
-        GameField newField = new GameField(tiles.getWidth(), tiles.getHeight());
-
-        for (Unit unit : this.units) {
-            newField.units.add(unit.clone());
-        }
-
-        newField.tiles = this.tiles.copy(this.getTiles());
-
-        return newField;
-    }
-
-    public int size() {
-        return units.size();
-    }
-
-    public boolean isEmpty() {
-        return units.isEmpty();
+        return false;
     }
 
     public void clear() {
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                tiles[y][x] = null;
+            }
+        }
         units.clear();
-        tiles.clear();
+        base = null;
+    }
+
+    public void cloneUnit(Unit unit) {
+
+    }
+
+    public GameField copy() {
+        GameField newField = new GameField(this.getWidth(), this.getHeight());
+
+        for (int y = height - 1; y >= 0; y--) {
+            for (int x = 0; x < width; x++) {
+                newField.setTile(tiles[y][x].copy(), x, y);
+            }
+        }
+        return newField;
     }
 
     @Override

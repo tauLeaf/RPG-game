@@ -1,10 +1,10 @@
 package tau.game.goals;
 
-import tau.game.field.GameField;
+import tau.game.field.GameController;
 
 public class SwordsmanGoals extends Goals {
 
-    public SwordsmanGoals(GameField field) {
+    public SwordsmanGoals(GameController field) {
         this.field = field;
     }
     @Override

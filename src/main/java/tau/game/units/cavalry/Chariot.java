@@ -1,16 +1,21 @@
 package tau.game.units.cavalry;
 
-import tau.game.attribute.Move;
+import tau.game.attribute.*;
 import tau.game.units.Unit;
 import tau.game.units.UnitType;
 
 public class Chariot extends Cavalry {
     public Chariot(int x, int y) {
         super(x, y);
+
+        attack = new Attack(35);
+        armor = new Armor(3);
+        health = new Health(90);
+        speed = 3;
     }
 
-    public Chariot(int x, int y, int attack, int armor, int health, Move move) {
-        super(x, y, attack, armor, health, move);
+    public Chariot(int x, int y, int attack, int armor, int health, int speed) {
+        super(x, y, attack, armor, health, speed);
     }
 
     @Override
@@ -24,8 +29,8 @@ public class Chariot extends Cavalry {
     }
 
     @Override
-    public Unit clone() {
-        return new Chariot(this.x, this.y, attack.getAmount(), armor.getAmount(), health.getAmount(), move.copy());
+    public Unit copy() {
+        return new Chariot(x, y, attack.getAmount(), armor.getAmount(), health.getAmount(), speed);
     }
 
     @Override
@@ -35,6 +40,6 @@ public class Chariot extends Cavalry {
 
     @Override
     public String toString() {
-        return "This is Chariot in (" + this.getX() + ", " + this.getY() + ")";
+        return "Chariot in (" + getX() + ", " + getY() + ")";
     }
 }

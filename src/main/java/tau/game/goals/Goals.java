@@ -1,11 +1,11 @@
 package tau.game.goals;
 
-import tau.game.field.GameField;
+import tau.game.field.GameController;
 import tau.game.units.Unit;
 
 public class Goals {
     protected Unit unit;
-    protected GameField field;
+    protected GameController field;
 
     public void decideWhatToDo() {
 

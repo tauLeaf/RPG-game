@@ -11,11 +11,11 @@ public class Swordsman extends Infantry {
         attack = new Attack(25);
         armor = new Armor(3);
         health = new Health(100);
-        move = new Move(Direction.UP, 2);
+        speed = 2;
     }
 
-    public Swordsman(int x, int y, int attack, int armor, int health, Move move) {
-        super(x, y, attack, armor, health, move);
+    public Swordsman(int x, int y, int attack, int armor, int health, int speed) {
+        super(x, y, attack, armor, health, speed);
     }
 
     @Override
@@ -37,8 +37,8 @@ public class Swordsman extends Infantry {
     }
 
     @Override
-    public Unit clone() {
-        return new Swordsman(this.x, this.y, attack.getAmount(), armor.getAmount(), health.getAmount(), move.copy());
+    public Unit copy() {
+        return new Swordsman(x, y, attack.getAmount(), armor.getAmount(), health.getAmount(), speed);
     }
 
     @Override
@@ -48,6 +48,6 @@ public class Swordsman extends Infantry {
 
     @Override
     public String toString() {
-        return "This is Swordsman in (" + this.getX() + ", " + this.getY() + ")";
+        return "Swordsman in (" + getX() + ", " + getY() + ")";
     }
 }

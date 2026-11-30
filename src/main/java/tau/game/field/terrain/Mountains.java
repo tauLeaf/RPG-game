@@ -8,10 +8,20 @@ public class Mountains implements Terrain {
     }
 
     public double getSpeedModifier(UnitType type) {
-        return 0.2;
+        return 0.5;
     }
 
     public double getDefenseBonus(UnitType type) {
         return 1.8;
+    }
+
+    @Override
+    public Terrain copy() {
+        return new Mountains();
+    }
+
+    @Override
+    public String toString() {
+        return "MOUNTAINS";
     }
 }

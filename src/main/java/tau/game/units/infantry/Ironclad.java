@@ -11,11 +11,11 @@ public class Ironclad extends Infantry {
         attack = new Attack(30);
         armor = new Armor(3);
         health = new Health(85);
-        move = new Move(Direction.DOWN, 1);
+        speed = 1;
     }
 
-    public Ironclad(int x, int y, int attack, int armor, int health, Move move) {
-        super(x, y, attack, armor, health, move);
+    public Ironclad(int x, int y, int attack, int armor, int health, int speed) {
+        super(x, y, attack, armor, health, speed);
     }
 
     @Override
@@ -29,8 +29,8 @@ public class Ironclad extends Infantry {
     }
 
     @Override
-    public Unit clone() {
-        return new Ironclad(this.x, this.y, attack.getAmount(), armor.getAmount(), health.getAmount(), move.copy());
+    public Unit copy() {
+        return new Ironclad(x, y, attack.getAmount(), armor.getAmount(), health.getAmount(), speed);
     }
 
     @Override
@@ -40,6 +40,6 @@ public class Ironclad extends Infantry {
 
     @Override
     public String toString() {
-        return "This is Ironclad in (" + this.getX() + ", " + this.getY() + ")";
+        return "Ironclad in (" + getX() + ", " + getY() + ")";
     }
 }

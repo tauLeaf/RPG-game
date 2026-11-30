@@ -10,6 +10,7 @@ public class Tile {
     private Unit unit;
     private Terrain terrain;
     private NeutralObject object;
+    private Base base;
 
     public Tile(Unit unit) {
         this.unit = unit;
@@ -32,12 +33,27 @@ public class Tile {
         this.object = object;
     }
 
+    public Tile(Unit unit, Terrain terrain, NeutralObject object, Base base) {
+        this.unit = unit;
+        this.terrain = terrain;
+        this.object = object;
+        this.base = base;
+    }
+
     public Unit getUnit() {
         return unit;
     }
 
     public Terrain getTerrain() {
         return terrain;
+    }
+
+    public NeutralObject getNeutralObjectAt() {
+        return object;
+    }
+
+    public Base getBase() {
+        return base;
     }
 
     public void setUnit(Unit unit) {
@@ -48,11 +64,30 @@ public class Tile {
         this.terrain = terrain;
     }
 
-    public Tile clone() {
-        if (unit == null) {
-            return new Tile(null, terrain);
+    public void setBase(Base base) {
+        this.base = base;
+    }
+
+    public void setObject(NeutralObject object) {
+        this.object = object;
+    }
+
+    public Tile copy() {
+        Tile tile = new Tile(null, null, null, null);
+        if (unit != null) {
+            tile.setUnit(unit.copy());
         }
-        return new Tile(unit.clone(), terrain);
+        if (terrain != null) {
+            tile.setTerrain(terrain.copy());
+        }
+        if (object != null) {
+            tile.setObject(object.copy());
+        }
+        if (base != null) {
+            tile.setBase(base.copy());
+        }
+
+        return tile;
     }
 }
 

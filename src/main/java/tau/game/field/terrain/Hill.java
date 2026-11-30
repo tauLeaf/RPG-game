@@ -14,4 +14,14 @@ public class Hill implements Terrain {
     public double getDefenseBonus(UnitType type) {
         return 1.5;
     }
+
+    @Override
+    public Terrain copy() {
+        return new Hill();
+    }
+
+    @Override
+    public String toString() {
+        return "HILL";
+    }
 }

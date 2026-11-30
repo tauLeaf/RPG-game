@@ -14,4 +14,14 @@ public class Flat implements Terrain {
     public double getDefenseBonus(UnitType type) {
         return 1.0;
     }
+
+    @Override
+    public Terrain copy() {
+        return new Flat();
+    }
+
+    @Override
+    public String toString() {
+        return "FLAT";
+    }
 }

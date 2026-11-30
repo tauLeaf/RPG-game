@@ -13,4 +13,11 @@ public class Attack {
     public int getAmount() {
         return amount;
     }
+
+    public void increaseAmount(int amount) {
+        if (amount < 0) {
+            throw new IllegalArgumentException("The value of the Attack in the increaseAmount is < 0");
+        }
+        this.amount += amount;
+    }
 }

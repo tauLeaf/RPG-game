@@ -3,7 +3,6 @@ package tau.game.units.infantry;
 import tau.game.attribute.Armor;
 import tau.game.attribute.Attack;
 import tau.game.attribute.Health;
-import tau.game.attribute.Move;
 import tau.game.units.Attackable;
 import tau.game.units.Unit;
 
@@ -12,13 +11,13 @@ public abstract class Infantry extends Unit implements Attackable {
         super(x, y);
     }
 
-    public Infantry(int x, int y, int attack, int armor, int health, Move move) {
+    public Infantry(int x, int y, int attack, int armor, int health, int speed) {
         super(x, y);
 
         this.attack = new Attack(attack);
         this.armor = new Armor(armor);
         this.health = new Health(health);
-        this.move = move;
+        this.speed = speed;
     }
 
     public abstract void attack(Unit enemy);
