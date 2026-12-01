@@ -1,6 +1,6 @@
 package tau.game.goals;
 
-import tau.game.field.GameController;
+import tau.game.GameController;
 
 public class SwordsmanGoals extends Goals {
 

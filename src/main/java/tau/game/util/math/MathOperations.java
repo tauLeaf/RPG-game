@@ -1,6 +1,6 @@
 package tau.game.util.math;
 
-import tau.game.field.GameController;
+import tau.game.GameController;
 import tau.game.field.Tile;
 
 import java.util.ArrayDeque;

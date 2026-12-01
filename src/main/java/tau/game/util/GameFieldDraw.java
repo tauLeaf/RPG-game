@@ -1,6 +1,6 @@
 package tau.game.util;
 
-import tau.game.field.GameController;
+import tau.game.GameController;
 import tau.game.field.Tile;
 import tau.game.field.objects.*;
 import tau.game.field.terrain.*;

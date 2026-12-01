@@ -1,6 +1,9 @@
-package tau.game.field;
+package tau.game;
 
 import tau.game.attribute.Direction;
+import tau.game.field.Base;
+import tau.game.field.GameField;
+import tau.game.field.Tile;
 import tau.game.field.objects.NeutralObject;
 import tau.game.units.UnitType;
 import tau.game.units.Unit;

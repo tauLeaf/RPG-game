@@ -142,7 +142,7 @@ public class GameField implements Iterable<Unit> {
         tiles[y][x].setUnit(null);
         switch (direction) {
             case UP -> {
-                if (y < height - 1) {
+                if (y < height - 1 && tiles[y+1][x].getUnit() == null) {
                     terrain = getTerrainProxy(x, y + 1);
 
                     if (terrain.isPassable(unit.getType())) {
@@ -162,7 +162,7 @@ public class GameField implements Iterable<Unit> {
                 }
             }
             case DOWN -> {
-                if (y > 0) {
+                if (y > 0 && tiles[y-1][x].getUnit() == null) {
                     terrain = getTerrainProxy(x, y - 1);
 
                     if (terrain.isPassable(unit.getType())) {
@@ -182,7 +182,7 @@ public class GameField implements Iterable<Unit> {
                 }
             }
             case LEFT -> {
-                if (x > 0) {
+                if (x > 0 && tiles[y][x-1].getUnit() == null) {
                     terrain = getTerrainProxy(x - 1, y);
 
                     if (terrain.isPassable(unit.getType())) {
@@ -202,7 +202,7 @@ public class GameField implements Iterable<Unit> {
                 }
             }
             case RIGHT -> {
-                if (x < width - 1) {
+                if (x < width - 1 && tiles[y][x+1].getUnit() == null) {
                     terrain = getTerrainProxy(x + 1, y);
 
                     if (terrain.isPassable(unit.getType())) {
