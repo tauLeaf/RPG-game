@@ -21,6 +21,7 @@ public class HelpCommand implements Command {
         CommandInfo.printProduceCommandInfo();
         CommandInfo.printResearchCommandInfo();
         CommandInfo.printHelpCommandInfo();
+        CommandInfo.printDistributeCommandInfo();
         CommandInfo.printStatsCommandInfo();
     }
 }

@@ -18,3 +18,46 @@ RangedFactory, CavalryFactory не реализованы, т.к. в данно�
 
 
 класс TileField реализует требование к TerrainMap (матрица клеток + доступ по координатам)
+
+## Описание команд, добавленных в лабораторной №3
+
+create unitType at x,y -- create free unit at x,y:
+  unitType -- swordsman, ironclad, crossbowman, scout, chariot, horseman
+  x -- 0 <= x < field.width
+  y -- 0 <= y < field.height
+
+attack unit <id> target id -- idUnit attacks targetUnit:
+  id -- integer
+
+build buildingType at x,y -- build a building in x,y
+  buildingType -- barracks, trainingCamp
+  x -- 0 <= x < field.width
+  y -- 0 <= y < field.height
+
+collect unit id from x,y -- take resource from tile in x,y
+  id -- integer
+  x -- 0 <= x < field.width
+  y -- 0 <= y < field.height
+
+heal unit id -- heal unit itself
+  id -- integer
+
+move unit id to direction -- unit moves to directions while he have speed
+  id -- integer
+  direction -- up, down, left, right
+
+produce unitType at x,y -- create unit and spends resource at x,y
+  unitType -- swordsman, ironclad, crossbowman, scout, chariot, horseman
+  x -- 0 <= x < field.width
+  y -- 0 <= y < field.height
+
+research -- base conducts research and increase researchLevel by 1
+
+help -- give information about all commands
+
+distribute act amount -- store resource in or out base storage
+  act -- put, pull
+  amount -- integer
+
+stats infoType -- print info about units, building, resources or all in one
+  infoType -- <empty>, units, buildings, resources

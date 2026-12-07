@@ -62,6 +62,13 @@ public class CommandInfo {
         System.out.println();
     }
 
+    public static void printDistributeCommandInfo() {
+        System.out.println("  distribute <act> <amount> -- store resource in or out base storage");
+        System.out.println("    <act> -- put, pull");
+        System.out.println("    <amount> -- integer");
+        System.out.println();
+    }
+
     public static void printStatsCommandInfo() {
         System.out.println("  stats <infoType> -- print info about units, building, resources or all in one");
         System.out.println("    <infoType> -- <empty>, units, buildings, resources");
