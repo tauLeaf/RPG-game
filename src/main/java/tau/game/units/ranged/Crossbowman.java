@@ -40,6 +40,7 @@ public class Crossbowman extends RangedUnit {
 
     @Override
     public String toString() {
-        return "Crossbowman in (" + getX() + ", " + getY() + ")";
+        return "CrossbowmanID=" + id + ", (" + x + ", " + y + "), " + health + ", " + armor + ", " + attack + ", " +
+                "speed=" + speed;
     }
 }

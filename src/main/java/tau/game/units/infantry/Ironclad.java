@@ -40,6 +40,7 @@ public class Ironclad extends Infantry {
 
     @Override
     public String toString() {
-        return "Ironclad in (" + getX() + ", " + getY() + ")";
+        return "IroncladID=" + id + ", (" + x + ", " + y + "), " + health + ", " + armor + ", " + attack + ", " +
+                "speed=" + speed;
     }
 }

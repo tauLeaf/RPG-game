@@ -1,6 +1,6 @@
 package tau.game.util.math;
 
-import tau.game.GameController;
+import tau.game.GameMediator;
 import tau.game.field.Tile;
 
 import java.util.ArrayDeque;
@@ -26,11 +26,11 @@ public class MathOperations {
     }
 
     //TODO: ОПТИМИЗИРОВАТЬ
-    public static Point BFS(GameController gameController, Point start) {
-        int width = gameController.getWidth();
-        int height = gameController.getHeight();
+    public static Point BFS(GameMediator gameMediator, Point start) {
+        int width = gameMediator.getWidth();
+        int height = gameMediator.getHeight();
 
-        Tile[][] tiles = gameController.getField().getTiles();
+        Tile[][] tiles = gameMediator.getField().getTiles();
         boolean[][] checkedTiles = new boolean[height][width];
 
         Point[][] paths = new Point[height][width];

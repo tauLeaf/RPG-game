@@ -20,4 +20,9 @@ public class Attack {
         }
         this.amount += amount;
     }
+
+    @Override
+    public String toString() {
+        return "attack=" + amount;
+    }
 }

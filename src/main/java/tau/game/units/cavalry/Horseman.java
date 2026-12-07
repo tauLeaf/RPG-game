@@ -40,6 +40,7 @@ public class Horseman extends Cavalry {
 
     @Override
     public String toString() {
-        return "Horseman in (" + getX() + ", " + getY() + ")";
+        return "HorsemanID=" + id + ", (" + x + ", " + y + "), " + health + ", " + armor + ", " + attack + ", " +
+                "speed=" + speed;
     }
 }

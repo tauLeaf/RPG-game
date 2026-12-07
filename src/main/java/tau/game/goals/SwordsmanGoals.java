@@ -1,10 +1,10 @@
 package tau.game.goals;
 
-import tau.game.GameController;
+import tau.game.GameMediator;
 
 public class SwordsmanGoals extends Goals {
 
-    public SwordsmanGoals(GameController field) {
+    public SwordsmanGoals(GameMediator field) {
         this.field = field;
     }
     @Override

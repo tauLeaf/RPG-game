@@ -40,6 +40,7 @@ public class Chariot extends Cavalry {
 
     @Override
     public String toString() {
-        return "Chariot in (" + getX() + ", " + getY() + ")";
+        return "ChariotID=" + id + ", (" + x + ", " + y + "), " + health + ", " + armor + ", " + attack + ", " +
+                "speed=" + speed;
     }
 }

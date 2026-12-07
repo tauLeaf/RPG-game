@@ -1,16 +1,16 @@
 package tau.game.field;
 
+import tau.game.field.buildings.Building;
 import tau.game.field.objects.NeutralObject;
 import tau.game.field.terrain.Flat;
 import tau.game.field.terrain.Terrain;
-import tau.game.field.terrain.TerrainType;
 import tau.game.units.Unit;
 
 public class Tile {
     private Unit unit;
     private Terrain terrain;
     private NeutralObject object;
-    private Base base;
+    private Building building;
 
     public Tile(Unit unit) {
         this.unit = unit;
@@ -33,11 +33,11 @@ public class Tile {
         this.object = object;
     }
 
-    public Tile(Unit unit, Terrain terrain, NeutralObject object, Base base) {
+    public Tile(Unit unit, Terrain terrain, NeutralObject object, Building building) {
         this.unit = unit;
         this.terrain = terrain;
         this.object = object;
-        this.base = base;
+        this.building = building;
     }
 
     public Unit getUnit() {
@@ -48,12 +48,12 @@ public class Tile {
         return terrain;
     }
 
-    public NeutralObject getNeutralObjectAt() {
+    public NeutralObject getObject() {
         return object;
     }
 
-    public Base getBase() {
-        return base;
+    public Building getBuilding() {
+        return building;
     }
 
     public void setUnit(Unit unit) {
@@ -64,8 +64,8 @@ public class Tile {
         this.terrain = terrain;
     }
 
-    public void setBase(Base base) {
-        this.base = base;
+    public void setBuilding(Building building) {
+        this.building = building;
     }
 
     public void setObject(NeutralObject object) {
@@ -83,8 +83,8 @@ public class Tile {
         if (object != null) {
             tile.setObject(object.copy());
         }
-        if (base != null) {
-            tile.setBase(base.copy());
+        if (building != null) {
+            tile.setBuilding(building.copy());
         }
 
         return tile;

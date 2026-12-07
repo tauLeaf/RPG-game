@@ -22,12 +22,7 @@ public class Swordsman extends Infantry {
     public void attack(Unit enemy) {
         System.out.println("SwordsmanEnemy have hp = " + enemy.getHealth().getAmount());
 
-        double enemyDamageMultiplier = enemy.getArmor().getArmorMultiplier();
-        int damage = (int) (attack.getAmount() * enemyDamageMultiplier);
-
-        enemy.receiveDamage(damage);
-
-        System.out.println("SwordsmanEnemy take " + damage + " and now its hp = " + enemy.getHealth().getAmount());
+        enemy.receiveDamage(attack.getAmount());
     }
 
     @Override
@@ -48,6 +43,7 @@ public class Swordsman extends Infantry {
 
     @Override
     public String toString() {
-        return "Swordsman in (" + getX() + ", " + getY() + ")";
+        return "SwordsmanID=" + id + ", (" + x + ", " + y + "), " + health + ", " + armor + ", " + attack + ", " +
+                "speed=" + speed;
     }
 }

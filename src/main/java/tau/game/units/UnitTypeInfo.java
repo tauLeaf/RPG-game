@@ -69,6 +69,10 @@ public class UnitTypeInfo {
         unitTypes.put(UnitType.HORSEMAN, new UnitTypeInfo(UnitType.HORSEMAN));
     }
 
+    public int getCost() {
+        return cost;
+    }
+
     public static UnitTypeInfo getInfo(UnitType type) {
         return unitTypes.get(type);
     }

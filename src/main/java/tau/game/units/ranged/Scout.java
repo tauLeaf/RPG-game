@@ -40,6 +40,7 @@ public class Scout extends RangedUnit {
 
     @Override
     public String toString() {
-        return "Scout in (" + getX() + ", " + getY() + ")";
+        return "ScoutID=" + id + ", (" + x + ", " + y + "), " + health + ", " + armor + ", " + attack + ", " +
+                "speed=" + speed;
     }
 }

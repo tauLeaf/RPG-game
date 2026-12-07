@@ -2,12 +2,14 @@ package tau.game.attribute;
 
 public class Health {
     private int amount;
+    private int maxAmount;
 
     public Health(int amount) {
         if (amount < 0) {
             throw new IllegalArgumentException("The value of the Health is < 0");
         }
         this.amount = amount;
+        this.maxAmount = 100;
     }
 
     public int getAmount() {
@@ -18,7 +20,7 @@ public class Health {
         if (amount < 0) {
             throw new IllegalArgumentException("The value of the increase amount is < 0");
         }
-        this.amount += amount;
+        this.amount = Math.min(maxAmount, this.amount + amount);
     }
 
     public void decreaseAmount(int amount) {
@@ -34,4 +36,9 @@ public class Health {
     }
 
     public boolean isZero() { return amount == 0; }
+
+    @Override
+    public String toString() {
+        return "health=" + amount;
+    }
 }

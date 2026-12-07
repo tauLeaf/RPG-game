@@ -30,4 +30,9 @@ public class Armor {
     public double getArmorMultiplier() {
         return amount * 0.08;
     }
+
+    @Override
+    public String toString() {
+        return "armor=" + amount;
+    }
 }

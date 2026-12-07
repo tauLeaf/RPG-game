@@ -1,6 +1,9 @@
 package tau.game.units;
 
 import tau.game.attribute.*;
+import tau.game.field.Tile;
+import tau.game.field.objects.*;
+import tau.game.util.Identifier;
 import tau.game.util.Observable;
 import tau.game.util.Observer;
 
@@ -12,9 +15,9 @@ public abstract class Unit implements Observable {
     protected Health health;
     protected Armor armor;
     protected Attack attack;
+    protected int baseHeal;
     protected int speed;
     protected int id;
-    private static int idGenerate = 0;
     private static final UnitTypeInfo unitTypeInfo = new UnitTypeInfo();
     protected int x;
     protected int y;
@@ -24,7 +27,8 @@ public abstract class Unit implements Observable {
     public Unit(int x, int y) {
         this.x = x;
         this.y = y;
-        this.id = ++idGenerate;
+        this.id = Identifier.generateId();
+        this.baseHeal = 10;
     }
 
     public Health getHealth() {
@@ -74,19 +78,45 @@ public abstract class Unit implements Observable {
         this.y = y;
     }
 
-    public void receiveDamage(int damage) {
-        health.decreaseAmount(damage);
+    public void receiveDamage(int baseDamage) {
+        int finalDamage = (int) (baseDamage * armor.getArmorMultiplier());
+
+        health.decreaseAmount(finalDamage);
 
         if (health.getAmount() == 0) {
-            notifyObjects(new UnitEvent(EventType.DESTROYED, id, damage, LocalTime.now()));
+            notifyObjects(new UnitEvent(EventType.DESTROYED, id, finalDamage, LocalTime.now()));
         }
         else {
-            notifyObjects(new UnitEvent(EventType.DAMAGED, id, damage, LocalTime.now()));
+            notifyObjects(new UnitEvent(EventType.DAMAGED, id, finalDamage, LocalTime.now()));
         }
+
+        System.out.println(this + " take " + finalDamage + ", and now its hp = " + health.getAmount());
     }
 
-    public void foundResources() {
+    public void heal() {
+        health.increaseAmount(baseHeal);
+        System.out.println(this + " heal on " + baseHeal + ", and now its hp = " + health.getAmount());
+    }
+
+    public int collectResource(Tile tile) {
+        NeutralObject object = tile.getObject();
+        if (object == null) {
+            return 0;
+        }
+        int resources = switch (object) {
+            case Artifact artifact -> 20;
+            case Camp camp -> 10;
+            case Cart cart -> 5;
+            case Resource resource -> 50;
+            default -> {
+                System.out.println("Invalid resource");
+                yield 0;
+            }
+        };
         notifyObjects(new UnitEvent(EventType.RESOURCES_FOUND, id, 0, LocalTime.now()));
+        tile.setObject(null);
+
+        return resources;
     }
 
     public abstract Unit copy();

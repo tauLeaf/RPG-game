@@ -1,6 +1,8 @@
 package tau.game.field;
 
 import tau.game.attribute.Direction;
+import tau.game.field.buildings.Base;
+import tau.game.field.buildings.BuildingType;
 import tau.game.field.objects.NeutralObject;
 import tau.game.field.terrain.Flat;
 import tau.game.field.terrain.Terrain;
@@ -46,24 +48,18 @@ public class GameField implements Iterable<Unit> {
         return height;
     }
 
-    public Unit getUnit(int id) {
-        for (Unit unit : units) {
-            if (unit.getId() == id) {
-                return unit;
-            }
-        }
-        throw new IllegalArgumentException("Unit has not found");
-    }
-
-    public Unit getUnit(int x, int y) {
-        return tiles[y][x].getUnit();
-    }
-
     public Tile getTile(int x, int y) {
         if (x < 0 || x >= width || y < 0 || y >= height) {
             throw new IllegalArgumentException("x, y are out of boundaries");
         }
         return tiles[y][x];
+    }
+
+    public void setTile(Tile tile, int x, int y) {
+        if (x >= width || x < 0 || y >= height || y < 0) {
+            throw new IndexOutOfBoundsException("x,y in setTitle is not allow");
+        }
+        tiles[y][x] = tile;
     }
 
     public Tile[][] getTiles() {
@@ -78,7 +74,7 @@ public class GameField implements Iterable<Unit> {
         if (x < 0 || x >= width || y < 0 || y >= height) {
             throw new IllegalArgumentException("x, y are out of boundaries");
         }
-        return tiles[y][x].getNeutralObjectAt();
+        return tiles[y][x].getObject();
     }
 
     public void setNeutralObjectAt(NeutralObject object, int x, int y) {
@@ -88,20 +84,34 @@ public class GameField implements Iterable<Unit> {
         tiles[y][x].setObject(object);
     }
 
-    public void setTile(Tile tile, int x, int y) {
-        if (x >= width || x < 0 || y >= height || y < 0) {
-            throw new IndexOutOfBoundsException("x,y in setTitle is not allow");
-        }
-        tiles[y][x] = tile;
-    }
-
     public Base createBase(int x, int y) {
         if (x >= width || x < 0 || y >= height || y < 0) {
             throw new IndexOutOfBoundsException("x,y in createBase is not allow");
         }
         base = new Base(x, y);
-        tiles[y][x].setBase(base);
+        tiles[y][x].setBuilding(base);
         return base;
+    }
+
+    public void createBuilding(BuildingType type, int x, int y) {
+        tiles[y][x].setBuilding(base.createBuilding(type));
+    }
+
+    public Unit getUnit(int id) {
+        for (Unit unit : units) {
+            if (unit.getId() == id) {
+                return unit;
+            }
+        }
+        return null;
+    }
+
+    public Unit getUnit(int x, int y) {
+        Unit unit = tiles[y][x].getUnit();
+        if (unit != null) {
+            return unit;
+        }
+        return null;
     }
 
     public Unit createUnit(UnitType type, int x, int y) {
@@ -113,23 +123,26 @@ public class GameField implements Iterable<Unit> {
     }
 
     public void removeUnit(int id) {
-        for (Unit unit : units) {
-            if (unit.getId() == id) {
-                tiles[unit.getY()][unit.getX()].setUnit(null);
-
-                base.removeUnit(id);
-                units.remove(unit);
-                return;
-            }
+        Unit unit = getUnit(id);
+        if (unit == null) {
+            System.out.println("UnitID:" + id + " has not found");
+            return;
         }
+        tiles[unit.getY()][unit.getX()].setUnit(null);
+
+        base.removeUnit(unit);
+        units.remove(unit);
     }
 
     public void removeUnit(int x, int y) {
-        Unit unit = tiles[y][x].getUnit();
-        if (unit != null) {
-            units.remove(unit);
-            tiles[y][x].setUnit(null);
+        Unit unit = getUnit(x, y);
+        if (unit == null) {
+            System.out.println("Unit in (" + x + ", " + y + ") has not found");
         }
+        tiles[y][x].setUnit(null);
+
+        base.removeUnit(unit);
+        units.remove(unit);
     }
 
     public boolean moveUnit(Unit unit, Direction direction) {
@@ -239,6 +252,13 @@ public class GameField implements Iterable<Unit> {
 
     public void cloneUnit(Unit unit) {
 
+    }
+
+    public void printUnitStats() {
+        System.out.println("Units:");
+        for (Unit unit : units) {
+            System.out.println("  " + unit + ";");
+        }
     }
 
     public GameField copy() {
