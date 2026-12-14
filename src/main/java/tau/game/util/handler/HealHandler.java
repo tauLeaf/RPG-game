@@ -46,10 +46,6 @@ public class HealHandler extends Handler {
                 return;
             }
 
-            System.out.println("Heal command is parsed.");
-            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
-                    "Heal command is parsed; args: id=" + id));
-
             HealCommand healCommand = new HealCommand(facade, id);
             healCommand.execute();
 

@@ -27,10 +27,6 @@ public class ResearchHandler extends Handler {
                 return;
             }
 
-            System.out.println("Research command is parsed.");
-            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
-                    "Produce command is parsed. Args=0"));
-
             ResearchCommand researchCommand = new ResearchCommand(facade);
             researchCommand.execute();
 

@@ -123,13 +123,13 @@ public class GameMediator {
         }
 
         while (unit.getSpeed() > 0) {
+            GameFieldDraw.drawField(this);
             if (field.moveUnit(unit, direction)) {
                 if (field.getTile(unit.getX(), unit.getY()).getObject() != null) {
                     NeutralObject object = field.getTile(unit.getX(), unit.getY()).getObject();
-                    object.interact(unit);
+                    object.interact(unit, logger);
                     field.getTile(unit.getX(), unit.getY()).setObject(null);
                 }
-                GameFieldDraw.drawField(this);
             }
             else {
                 break;
@@ -143,13 +143,13 @@ public class GameMediator {
 
         if (unit == null) {
             System.out.println("Attacker not found");
-            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.WARNING, LogSourceType.USER,
+            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.WARNING, LogSourceType.UNIT,
                     "Attacker not found. Unit combat has been stopped."));
             return;
         }
         else if (target == null) {
             System.out.println("Target nof found");
-            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.WARNING, LogSourceType.USER,
+            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.WARNING, LogSourceType.UNIT,
                     "Target not found. Unit combat has been stopped."));
             return;
         }
@@ -162,7 +162,7 @@ public class GameMediator {
 
         if (unit == null) {
             System.out.println("Unit not found");
-            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.WARNING, LogSourceType.USER,
+            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.WARNING, LogSourceType.UNIT,
                     "Unit not found. Unit heal has been stopped."));
             return;
         }

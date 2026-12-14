@@ -74,10 +74,6 @@ public class MoveHandler extends Handler {
                 }
             }
 
-            System.out.println("Move command is parsed.");
-            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
-                    "Move command is parsed; args: id=" + id + ", direction=" + direction));
-
             MoveUnitCommand moveUnitCommand = new MoveUnitCommand(facade, id, direction);
             moveUnitCommand.execute();
 

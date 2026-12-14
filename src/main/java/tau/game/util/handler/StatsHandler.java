@@ -54,10 +54,6 @@ public class StatsHandler extends Handler {
                 return;
             }
 
-            System.out.println("Stats command is parsed.");
-            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
-                    "Stats command is parsed; args=0"));
-
             statsCommand.execute();
 
             return;

@@ -8,6 +8,7 @@ public class LogEvent {
     private LogLevelType level;
     private LogSourceType source;
     private String message;
+    private String formattedMessage;
 
     public LogEvent(LocalDateTime timestamp, LogLevelType level, LogSourceType source, String message) {
         this.timestamp = timestamp;
@@ -31,5 +32,13 @@ public class LogEvent {
 
     public String getMessage() {
         return message;
+    }
+
+    public String getFormattedMessage() {
+        return formattedMessage;
+    }
+
+    public void setFormattedMessage(String formattedMessage) {
+        this.formattedMessage = formattedMessage;
     }
 }

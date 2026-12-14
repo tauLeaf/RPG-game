@@ -2,38 +2,25 @@ package tau.game;
 
 import tau.game.field.buildings.BuildingType;
 import tau.game.field.objects.Camp;
-import tau.game.logger.ConsoleLogger;
-import tau.game.logger.Logger;
+import tau.game.logger.*;
+import tau.game.logger.formatter.CsvFormatter;
+import tau.game.logger.formatter.JsonFormatter;
+import tau.game.logger.formatter.TextFormatter;
 import tau.game.units.UnitType;
 import tau.game.util.GameFieldDraw;
 
+import java.io.BufferedWriter;
+import java.io.FileWriter;
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.time.temporal.ChronoUnit;
 import java.util.Scanner;
 
 public class Main {
-    public static void main(String[] args) {
-        Logger logger = new ConsoleLogger();
-
-        GameMediator mediator = new GameMediator(8, 8, logger);
-        mediator.createBase(0, 0);
-
-        GameFacade facade = new GameFacade(mediator, logger);
-
-        GameFieldDraw.drawField(mediator);
-
-        Scanner scanner = new Scanner(System.in);
-        String input = "";
-
-        while (!input.equals("exit")) {
-            System.out.print("input: ");
-            input = scanner.nextLine();
-
-            facade.processInput(input);
-
-            GameFieldDraw.drawField(mediator);
-        }
-
-
+    public static void main(String[] args) throws IOException {
+        ScriptN3.script1();
+        ScriptN3.script2();
+        ScriptN3.script3();
+        ScriptN3.script4();
     }
 }

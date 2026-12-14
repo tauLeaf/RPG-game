@@ -18,11 +18,6 @@ public class HelpHandler extends Handler {
     @Override
     public void handle(String[] input) {
         if (input[0].equals("help")) {
-
-            System.out.println("Help command is parsed.");
-            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
-                    "Help command is parsed; args=0"));
-
             HelpCommand helpCommand = new HelpCommand(facade);
             helpCommand.execute();
 

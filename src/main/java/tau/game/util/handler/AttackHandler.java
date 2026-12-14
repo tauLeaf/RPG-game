@@ -60,9 +60,6 @@ public class AttackHandler extends Handler {
                         "AttackCommand has Invalid " + input[4] + " argument."));
                 return;
             }
-            System.out.println("Attack command is parsed.");
-            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.WARNING, LogSourceType.USER,
-                    "Attack command is parsed. args: unitId=" + unitId + ", targetId=" + targetId));
 
             AttackCommand attackCommand = new AttackCommand(facade, unitId, targetId);
             attackCommand.execute();

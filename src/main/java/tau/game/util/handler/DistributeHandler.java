@@ -48,10 +48,6 @@ public class DistributeHandler extends Handler {
                 return;
             }
 
-            System.out.println("Distribute command is parsed.");
-            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
-                    "Distribute command is parsed; args: act=" + act + ", amount=" + amount));
-
             DistributeResourcesCommand distributeResourcesCommand = new DistributeResourcesCommand(facade, act, amount);
             distributeResourcesCommand.execute();
 

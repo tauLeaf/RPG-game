@@ -77,9 +77,9 @@ public class CreateHandler extends Handler {
                 return;
             }
 
-            System.out.println("Create command is parsed.");
-            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
-                    "Create command is parsed; args: type=" + type + ", x=" + x + ", y=" + y));
+//            System.out.println("Create command is parsed.");
+//            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
+//                    "Create command is parsed; args: type=" + type + ", x=" + x + ", y=" + y));
 
             CreateUnitCommand createUnitCommand = new CreateUnitCommand(facade, type, x, y);
             createUnitCommand.execute();

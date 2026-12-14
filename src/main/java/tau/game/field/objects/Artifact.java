@@ -1,5 +1,6 @@
 package tau.game.field.objects;
 
+import tau.game.logger.Logger;
 import tau.game.units.Unit;
 import tau.game.units.UnitType;
 import tau.game.util.strategy.AttackBoostStrategy;
@@ -13,9 +14,9 @@ public class Artifact extends NeutralObject {
     }
 
     @Override
-    public void interact(Unit unit) {
+    public void interact(Unit unit, Logger logger) {
         setStrategy(pickByCategory(unit));
-        super.interact(unit);
+        super.interact(unit, logger);
     }
 
     private InteractionStrategy pickByCategory(Unit unit) {

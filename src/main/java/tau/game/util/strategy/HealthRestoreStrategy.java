@@ -5,8 +5,9 @@ import tau.game.units.Unit;
 public class HealthRestoreStrategy implements InteractionStrategy {
     public static final int HEALTH_RESTORE = 25;
 
-    public void apply(Unit unit) {
+    @Override
+    public String apply(Unit unit) {
         unit.getHealth().increaseAmount(HEALTH_RESTORE);
-        System.out.println(unit + " исцелился на " + HEALTH_RESTORE + "; здоровье = " + unit.getHealth().getAmount());
+        return unit + " heal on " + HEALTH_RESTORE + "; health=" + unit.getHealth().getAmount();
     }
 }

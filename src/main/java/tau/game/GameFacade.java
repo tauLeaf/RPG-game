@@ -2,10 +2,7 @@ package tau.game;
 
 import tau.game.attribute.Direction;
 import tau.game.field.buildings.BuildingType;
-import tau.game.logger.LogEvent;
-import tau.game.logger.LogLevelType;
-import tau.game.logger.LogSourceType;
-import tau.game.logger.Logger;
+import tau.game.logger.*;
 import tau.game.units.Unit;
 import tau.game.units.UnitType;
 import tau.game.util.GameFieldDraw;
@@ -16,9 +13,9 @@ import java.time.LocalDateTime;
 
 public class GameFacade {
     private GameMediator mediator;
-    private Logger logger;
+    private LoggingProxy logger;
 
-    public GameFacade(GameMediator mediator, Logger logger) {
+    public GameFacade(GameMediator mediator, LoggingProxy logger) {
         this.mediator = mediator;
         this.logger = logger;
     }
@@ -43,6 +40,8 @@ public class GameFacade {
                 .setNext(new ResearchHandler(this, logger))
                 .setNext(new HelpHandler(this, logger))
                 .setNext(new DistributeHandler(this, logger))
+                .setNext(new SetLoggerHandler(this, null))
+                .setNext(new SetFormatterHandler(this, null))
                 .setNext(new StatsHandler(this, logger));
 
         handler.handle(tokens);
@@ -137,5 +136,14 @@ public class GameFacade {
                 "stats resource -- print resource information"));
 
         mediator.printResourceStats();
+    }
+
+    public void setLogger(String loggerType, String fileName) {
+        //TODO: add fileName function
+        logger.setLoggerFromString(loggerType, fileName);
+    }
+
+    public void setFormatter(String formatterType) {
+        logger.setFormatterFromString(formatterType);
     }
 }

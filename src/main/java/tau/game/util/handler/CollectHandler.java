@@ -69,10 +69,6 @@ public class CollectHandler extends Handler {
                 return;
             }
 
-            System.out.println("Collect command is parsed.");
-            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
-                    "Collect command is parsed; args: id=" + id + ", x=" + x + ", y=" + y));
-
             CollectResourceCommand collectResourceCommand = new CollectResourceCommand(facade, id, x, y);
             collectResourceCommand.execute();
 

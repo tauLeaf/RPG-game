@@ -68,10 +68,6 @@ public class BuildHandler extends Handler {
                 return;
             }
 
-            System.out.println("Build command is parsed.");
-            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
-                    "BuildBuildingCommand command is parsed. Arguments: type=" + type + ", x=" + x + ", y=" + y));
-
             BuildBuildingCommand buildBuildingCommand = new BuildBuildingCommand(facade, type, x, y);
             buildBuildingCommand.execute();
 

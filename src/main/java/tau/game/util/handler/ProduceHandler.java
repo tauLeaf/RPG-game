@@ -78,10 +78,6 @@ public class ProduceHandler extends Handler {
                 return;
             }
 
-            System.out.println("Produce command is parsed.");
-            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
-                    "Produce command is parsed; args: type=" + type + ", x=" + x + ", y=" + y));
-
             ProduceUnitCommand produceUnitCommand = new ProduceUnitCommand(facade, type, x, y);
             produceUnitCommand.execute();
 

@@ -180,6 +180,9 @@ public class GameField implements Iterable<Unit> {
 
                     if (terrain.isPassable(unit.getType())) {
                         speed = (int) (speed * terrain.getSpeedModifier(unit.getType()));
+                        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.ENV,
+                                unit + " take speedModifier=" + terrain.getSpeedModifier(unit.getType()) +
+                                "; speed=" + speed));
 
                         if (speed > 0) {
                             tiles[y + 1][x].setUnit(temporaryRef);
@@ -204,6 +207,9 @@ public class GameField implements Iterable<Unit> {
 
                     if (terrain.isPassable(unit.getType())) {
                         speed = (int) (speed * terrain.getSpeedModifier(unit.getType()));
+                        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.ENV,
+                                unit + " take speedModifier=" + terrain.getSpeedModifier(unit.getType()) +
+                                        "; speed=" + speed));
 
                         if (speed > 0) {
                             tiles[y - 1][x].setUnit(temporaryRef);
@@ -228,6 +234,9 @@ public class GameField implements Iterable<Unit> {
 
                     if (terrain.isPassable(unit.getType())) {
                         speed = (int) (speed * terrain.getSpeedModifier(unit.getType()));
+                        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.ENV,
+                                unit + " take speedModifier=" + terrain.getSpeedModifier(unit.getType()) +
+                                        "; speed=" + speed));
 
                         if (speed > 0) {
                             tiles[y][x - 1].setUnit(temporaryRef);
@@ -252,6 +261,9 @@ public class GameField implements Iterable<Unit> {
 
                     if (terrain.isPassable(unit.getType())) {
                         speed = (int) (speed * terrain.getSpeedModifier(unit.getType()));
+                        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.ENV,
+                                unit + " take speedModifier=" + terrain.getSpeedModifier(unit.getType()) +
+                                        "; speed=" + speed));
 
                         if (speed > 0) {
                             tiles[y][x + 1].setUnit(temporaryRef);
