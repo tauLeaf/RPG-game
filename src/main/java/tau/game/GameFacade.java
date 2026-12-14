@@ -2,17 +2,25 @@ package tau.game;
 
 import tau.game.attribute.Direction;
 import tau.game.field.buildings.BuildingType;
+import tau.game.logger.LogEvent;
+import tau.game.logger.LogLevelType;
+import tau.game.logger.LogSourceType;
+import tau.game.logger.Logger;
 import tau.game.units.Unit;
 import tau.game.units.UnitType;
 import tau.game.util.GameFieldDraw;
 import tau.game.util.command.HelpCommand;
 import tau.game.util.handler.*;
 
+import java.time.LocalDateTime;
+
 public class GameFacade {
     private GameMediator mediator;
+    private Logger logger;
 
-    public GameFacade(GameMediator mediator) {
+    public GameFacade(GameMediator mediator, Logger logger) {
         this.mediator = mediator;
+        this.logger = logger;
     }
 
     public void processInput(String input) {
@@ -20,20 +28,22 @@ public class GameFacade {
 
         if (tokens.length == 0) {
             System.out.println("Empty command");
+            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.WARNING, LogSourceType.USER,
+                    "Command from user is empty"));
             return;
         }
 
-        Handler handler = new CreateHandler(this);
-        handler.setNext(new AttackHandler(this))
-                .setNext(new BuildHandler(this))
-                .setNext(new CollectHandler(this))
-                .setNext(new HealHandler(this))
-                .setNext(new MoveHandler(this))
-                .setNext(new ProduceHandler(this))
-                .setNext(new ResearchHandler(this))
-                .setNext(new HelpHandler(this))
-                .setNext(new DistributeHandler(this))
-                .setNext(new StatsHandler(this));
+        Handler handler = new CreateHandler(this, logger);
+        handler.setNext(new AttackHandler(this, logger))
+                .setNext(new BuildHandler(this, logger))
+                .setNext(new CollectHandler(this, logger))
+                .setNext(new HealHandler(this, logger))
+                .setNext(new MoveHandler(this, logger))
+                .setNext(new ProduceHandler(this, logger))
+                .setNext(new ResearchHandler(this, logger))
+                .setNext(new HelpHandler(this, logger))
+                .setNext(new DistributeHandler(this, logger))
+                .setNext(new StatsHandler(this, logger));
 
         handler.handle(tokens);
     }

@@ -1,13 +1,20 @@
 package tau.game.util.handler;
 
 import tau.game.GameFacade;
+import tau.game.logger.LogEvent;
+import tau.game.logger.LogLevelType;
+import tau.game.logger.LogSourceType;
+import tau.game.logger.Logger;
 import tau.game.units.UnitType;
 import tau.game.util.command.CreateUnitCommand;
 import tau.game.util.command.ProduceUnitCommand;
 
+import java.time.LocalDateTime;
+import java.util.Arrays;
+
 public class ProduceHandler extends Handler {
-    public ProduceHandler(GameFacade facade) {
-        super(facade);
+    public ProduceHandler(GameFacade facade, Logger logger) {
+        super(facade, logger);
     }
 
     //produce <unitType> at <x>,<y>
@@ -16,6 +23,8 @@ public class ProduceHandler extends Handler {
         if (input[0].equals("produce")) {
             if (input.length != 4) {
                 System.out.println("Produce command doesn't have enough arguments");
+                logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.WARNING, LogSourceType.USER,
+                        "Produce Command doesn't have enough arguments, current length=" + input.length));
                 return;
             }
 
@@ -43,12 +52,16 @@ public class ProduceHandler extends Handler {
                 }
                 default -> {
                     System.out.println("Invalid unitType");
+                    logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.WARNING, LogSourceType.USER,
+                            "Produce Command has Invalid unitType=" + input[1]));
                     return;
                 }
             }
 
             if (!input[2].equals("at")) {
                 System.out.println("Typo in \"at\"");
+                logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.WARNING, LogSourceType.USER,
+                        "Produce Command has invalid arg=" + input[2]));
                 return;
             }
 
@@ -60,10 +73,15 @@ public class ProduceHandler extends Handler {
             }
             catch (Exception e) {
                 System.out.println("Invalid x, y values");
+                logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.WARNING, LogSourceType.USER,
+                        "Invalid x, y values in Produce Command. CurrentTokens=" + Arrays.toString(position)));
                 return;
             }
 
             System.out.println("Produce command is parsed.");
+            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
+                    "Produce command is parsed; args: type=" + type + ", x=" + x + ", y=" + y));
+
             ProduceUnitCommand produceUnitCommand = new ProduceUnitCommand(facade, type, x, y);
             produceUnitCommand.execute();
 

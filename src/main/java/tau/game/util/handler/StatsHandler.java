@@ -1,11 +1,17 @@
 package tau.game.util.handler;
 
 import tau.game.GameFacade;
+import tau.game.logger.LogEvent;
+import tau.game.logger.LogLevelType;
+import tau.game.logger.LogSourceType;
+import tau.game.logger.Logger;
 import tau.game.util.command.StatsCommand;
 
+import java.time.LocalDateTime;
+
 public class StatsHandler extends Handler {
-    public StatsHandler(GameFacade facade) {
-        super(facade);
+    public StatsHandler(GameFacade facade, Logger logger) {
+        super(facade, logger);
     }
 
     /*
@@ -35,21 +41,30 @@ public class StatsHandler extends Handler {
                     }
                     default -> {
                         System.out.println("Invalid argument");
+                        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.WARNING, LogSourceType.USER,
+                                "Stats Command has invalid arg=" + input[1]));
                         return;
                     }
                 }
             }
             else {
                 System.out.println("Invalid arguments");
+                logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.WARNING, LogSourceType.USER,
+                        "Stats Command has invalid args"));
                 return;
             }
 
             System.out.println("Stats command is parsed.");
+            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
+                    "Stats command is parsed; args=0"));
+
             statsCommand.execute();
 
             return;
         }
 
         System.out.println("Command is not defined");
+        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
+                "Command is not defined. Handlers have finished process."));
     }
 }

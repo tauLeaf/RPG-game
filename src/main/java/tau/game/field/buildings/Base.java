@@ -1,5 +1,9 @@
 package tau.game.field.buildings;
 
+import tau.game.logger.LogEvent;
+import tau.game.logger.LogLevelType;
+import tau.game.logger.LogSourceType;
+import tau.game.logger.Logger;
 import tau.game.units.EventType;
 import tau.game.units.UnitEvent;
 import tau.game.util.Observer;
@@ -12,6 +16,7 @@ import tau.game.units.infantry.factory.SwordsmanFactory;
 import tau.game.units.ranged.factory.CrossbowmanFactory;
 import tau.game.units.ranged.factory.ScoutFactory;
 
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
 
@@ -28,6 +33,8 @@ public class Base extends Building implements Observer {
     private int researchCost;
     private int healCost;
     private ArrayList<Building> buildings;
+
+    private Logger logger;
 
     public Base(int x, int y) {
         this.x = x;
@@ -88,16 +95,36 @@ public class Base extends Building implements Observer {
 
     public void decreaseResourceAmount(int amount) {
         if (amount < 0) {
-            throw new IllegalArgumentException("The cost is < 0");
+            System.out.println("The amount is < 0. The resource amount hasn't changed");
+
+            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.WARNING, LogSourceType.BASE,
+                    "The amount is < 0. The resource amount hasn't changed. Invalid DecreaseResourceAmount"));
+            return;
         }
         resourceAmount -= amount;
+
+        System.out.println("Resource amount decreased: now resourceAmount=" + resourceAmount);
+
+        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.BASE,
+                "Resource amount decreased on " + amount + ": \n"
+                        + (resourceAmount+amount) + " - " + amount + " = " + resourceAmount));
     }
 
     public void increaseResourceAmount(int amount) {
         if (amount < 0) {
-            throw new IllegalArgumentException("The cost is < 0");
+            System.out.println("The amount is < 0. The resource amount hasn't changed");
+
+            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.WARNING, LogSourceType.BASE,
+                    "The amount is < 0. The resource amount hasn't changed. Invalid IncreaseResourceAmount"));
+            return;
         }
         resourceAmount += amount;
+
+        System.out.println("Resource amount increased: now resourceAmount=" + resourceAmount);
+
+        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.BASE,
+                "Resource amount increased on " + amount + ": \n"
+                        + (resourceAmount) + " - " + amount + " = " + resourceAmount));
     }
 
     public Building createBuilding(BuildingType type) {
@@ -107,6 +134,11 @@ public class Base extends Building implements Observer {
                 buildings.add(barracks);
                 maxUnitAmount++;
 
+                System.out.println("Barracks has been created.");
+
+                logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.BASE,
+                        "Barracks has been created in createBuilding."));
+
                 return barracks;
             }
             case TRAINING_CAMP -> {
@@ -114,10 +146,18 @@ public class Base extends Building implements Observer {
                 buildings.add(trainingCamp);
                 canResearch = true;
 
+                System.out.println("TrainingCamp has been created.");
+
+                logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.BASE,
+                        "TrainingCamp has been created in createBuilding."));
+
                 return trainingCamp;
             }
             default -> {
-                System.out.println("BuildingType in createBuilding is not defined");
+                System.out.println("BuildingType is not defined");
+
+                logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.WARNING, LogSourceType.BASE,
+                        "BuildingType in createBuilding is not defined. Invalid operation"));
                 return null;
             }
         }
@@ -127,11 +167,20 @@ public class Base extends Building implements Observer {
         for (Building building : buildings) {
             if (building.getId() == id) {
                 buildings.remove(building);
+
+                System.out.println(building + "has been deleted");
+
+                logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.BASE,
+                        building + "has been deleted in deleteBuilding."));
+
                 maxUnitAmount--;
                 return true;
             }
         }
-        System.out.println("Building has not found");
+        System.out.println("BuildingType has not found");
+
+        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.WARNING, LogSourceType.BASE,
+                "BuildingType has not found. Invalid operation"));
         return false;
     }
 
@@ -149,6 +198,12 @@ public class Base extends Building implements Observer {
         unit.subscribe(this);
         unit.notifyObjects(new UnitEvent(EventType.CREATED, unit.getId(), 0, LocalTime.now()));
 
+        System.out.println(unit + "has been created at " + "(" + x + "," + y + ")");
+
+        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.BASE,
+                unit + "has been created at " + "(" + x + "," + y + ")\n" +
+                "CurrentUnitAmount=" + currentUnitAmount + "; maxUnitAmount=" + maxUnitAmount));
+
         return unit;
     }
 
@@ -162,16 +217,23 @@ public class Base extends Building implements Observer {
     public void onUnitEvent(UnitEvent event) {
         switch (event.getType()) {
             case EventType.CREATED -> {
-                System.out.println("Unit with id=" + event.getUnitId() + " has been created");
+
             }
             case EventType.DAMAGED -> {
-                System.out.println("Unit with id=" + event.getUnitId() + " has been damaged");
+                System.out.println("Unit with id=" + event.getUnitId() + " has been damaged.");
+                logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.BASE,
+                        "Unit with id=" + event.getUnitId() + " has been damaged. OnUnitEvent has triggered"));
             }
             case EventType.DESTROYED -> {
-                System.out.println("Unit with id=" + event.getUnitId() + " has been destroyed");
+                System.out.println("Unit with id=" + event.getUnitId() + " has been destroyed.");
+                logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.BASE,
+                        "Unit with id=" + event.getUnitId() + " has been destroyed. OnUnitEvent has triggered"));
             }
             case EventType.RESOURCES_FOUND -> {
-                System.out.println("Unit with id=" + event.getUnitId() + " has founded resources");
+                System.out.println("Unit with id=" + event.getUnitId() + " has found resource.");
+                logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.BASE,
+                        "Unit with id=" + event.getUnitId() + " has been found resource. " +
+                                "OnUnitEvent has triggered"));
             }
         }
     }
@@ -179,36 +241,57 @@ public class Base extends Building implements Observer {
     public void research() {
         if (resourceAmount < researchCost) {
             System.out.println("Not enough resources");
+
+            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.WARNING, LogSourceType.BASE,
+                    "Not enough resources. resourceAmount < researchCost: " + resourceAmount + " < " +
+                    researchCost));
             return;
         }
         resourceAmount -= researchCost;
         researchLevel += 1;
 
         System.out.println("Base complete research, now researchLevel=" + researchLevel);
+
+        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.BASE,
+                "Base complete research, now researchLevel=" + researchLevel + ".\n" +
+                "Operation: " + (resourceAmount+researchCost) + "-" + researchCost + "=" + resourceAmount));
     }
 
     public void putResourceInStorage(int amount) {
         if (resourceAmount < amount) {
-            System.out.println("Not enough resources");
+            System.out.println("Not enough resources. In base=" + resourceAmount);
+
+            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.WARNING, LogSourceType.BASE,
+                    "Not enough resources for put Resource from base to storage operation.\n" +
+                    "In base=" + resourceAmount));
             return;
         }
         resourceAmount -= amount;
         storageResourceAmount += amount;
 
-        System.out.println("Resource=" + amount + " put in Storage, now storageResourceAmount="
-                + storageResourceAmount);
+        System.out.println("Put " + amount + " resources in storage. Now storage=" + storageResourceAmount);
+
+        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.BASE,
+                "Resource=" + amount + " put in Storage, now storageResourceAmount="
+                        + storageResourceAmount));
     }
 
     public void pullResourceInStorage(int amount) {
         if (storageResourceAmount < amount) {
-            System.out.println("Not enough resources");
+            System.out.println("Not enough resources. In storage=" + storageResourceAmount);
+
+            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.WARNING, LogSourceType.BASE,
+                    "Not enough resources for pull Resource from Storage operation"));
             return;
         }
         resourceAmount += amount;
         storageResourceAmount -= amount;
 
-        System.out.println("Resource=" + amount + " pull from Storage, now storageResourceAmount="
-                + storageResourceAmount);
+        System.out.println("Pull " + amount + " resources from storage. Now base=" + resourceAmount);
+
+        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.BASE,
+                "Resource=" + amount + " pull in Storage, now storageResourceAmount="
+                        + storageResourceAmount));
     }
 
     public void printBuildingStats() {

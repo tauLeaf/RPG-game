@@ -7,10 +7,15 @@ import tau.game.field.objects.NeutralObject;
 import tau.game.field.terrain.Flat;
 import tau.game.field.terrain.Terrain;
 import tau.game.field.terrain.TerrainProxy;
+import tau.game.logger.LogEvent;
+import tau.game.logger.LogLevelType;
+import tau.game.logger.LogSourceType;
+import tau.game.logger.Logger;
 import tau.game.units.Unit;
 import tau.game.units.UnitType;
 import tau.game.util.GameFieldIterator;
 
+import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.Iterator;
 import java.util.List;
@@ -22,13 +27,12 @@ public class GameField implements Iterable<Unit> {
     private Base base;
     private Tile[][] tiles;
 
-    public GameField(Tile[][] tiles) {
-        this.tiles = tiles;
-    }
+    private Logger logger;
 
-    public GameField(int width, int height) {
+    public GameField(int width, int height, Logger logger) {
         this.width = width;
         this.height = height;
+        this.logger = logger;
         tiles = new Tile[height][width];
 
         for (int y = 0; y < height; y++) {
@@ -50,6 +54,8 @@ public class GameField implements Iterable<Unit> {
 
     public Tile getTile(int x, int y) {
         if (x < 0 || x >= width || y < 0 || y >= height) {
+            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.ERROR, LogSourceType.USER,
+                    "x, y are out of boundaries. getTile has been stopped."));
             throw new IllegalArgumentException("x, y are out of boundaries");
         }
         return tiles[y][x];
@@ -57,6 +63,8 @@ public class GameField implements Iterable<Unit> {
 
     public void setTile(Tile tile, int x, int y) {
         if (x >= width || x < 0 || y >= height || y < 0) {
+            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.ERROR, LogSourceType.USER,
+                    "x, y are out of boundaries. setTile has been stopped."));
             throw new IndexOutOfBoundsException("x,y in setTitle is not allow");
         }
         tiles[y][x] = tile;
@@ -72,6 +80,8 @@ public class GameField implements Iterable<Unit> {
 
     public NeutralObject getNeutralObjectAt(int x, int y) {
         if (x < 0 || x >= width || y < 0 || y >= height) {
+            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.ERROR, LogSourceType.USER,
+                    "x, y are out of boundaries. getNeutralObjectAt has been stopped."));
             throw new IllegalArgumentException("x, y are out of boundaries");
         }
         return tiles[y][x].getObject();
@@ -79,6 +89,8 @@ public class GameField implements Iterable<Unit> {
 
     public void setNeutralObjectAt(NeutralObject object, int x, int y) {
         if (x < 0 || x >= width || y < 0 || y >= height) {
+            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.ERROR, LogSourceType.USER,
+                    "x, y are out of boundaries. setNeutralObjectAt has been stopped."));
             throw new IllegalArgumentException("x, y are out of boundaries");
         }
         tiles[y][x].setObject(object);
@@ -86,6 +98,8 @@ public class GameField implements Iterable<Unit> {
 
     public Base createBase(int x, int y) {
         if (x >= width || x < 0 || y >= height || y < 0) {
+            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.ERROR, LogSourceType.USER,
+                    "x, y are out of boundaries. createBase has been stopped."));
             throw new IndexOutOfBoundsException("x,y in createBase is not allow");
         }
         base = new Base(x, y);
@@ -126,6 +140,9 @@ public class GameField implements Iterable<Unit> {
         Unit unit = getUnit(id);
         if (unit == null) {
             System.out.println("UnitID:" + id + " has not found");
+
+            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.WARNING, LogSourceType.USER,
+                    "UnitID:" + id + " has not found. Invalid removeUnit operation"));
             return;
         }
         tiles[unit.getY()][unit.getX()].setUnit(null);
@@ -138,6 +155,9 @@ public class GameField implements Iterable<Unit> {
         Unit unit = getUnit(x, y);
         if (unit == null) {
             System.out.println("Unit in (" + x + ", " + y + ") has not found");
+
+            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.WARNING, LogSourceType.USER,
+                    "Unit in (" + x + ", " + y + ") has not found"));
         }
         tiles[y][x].setUnit(null);
 
@@ -166,9 +186,13 @@ public class GameField implements Iterable<Unit> {
                             unit.setY(y + 1);
 
                             unit.setSpeed(--speed);
-                            System.out.println(unit + " переместился из " + "(" + unit.getX() +
-                                    ", " + (unit.getY() - 1) + ")" + " в " + "(" + (unit.getX()) +
+                            System.out.println(unit + " move from " + "(" + unit.getX() +
+                                    ", " + (unit.getY() - 1) + ")" + " to " + "(" + (unit.getX()) +
                                     ", " + unit.getY() + ")");
+                            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.UNIT,
+                                    unit + " move from " + "(" + unit.getX() +
+                                            ", " + (unit.getY() - 1) + ")" + " to " + "(" + (unit.getX()) +
+                                            ", " + unit.getY() + ")"));
                             return true;
                         }
                     }
@@ -186,9 +210,13 @@ public class GameField implements Iterable<Unit> {
                             unit.setY(y - 1);
 
                             unit.setSpeed(--speed);
-                            System.out.println(unit + " переместился из " + "(" + unit.getX() +
-                                    ", " + (unit.getY() + 1) + ")" + " в " + "(" + (unit.getX()) +
+                            System.out.println(unit + " move from " + "(" + unit.getX() +
+                                    ", " + (unit.getY() + 1) + ")" + " to " + "(" + (unit.getX()) +
                                     ", " + unit.getY() + ")");
+                            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.UNIT,
+                                    unit + " move from " + "(" + unit.getX() +
+                                            ", " + (unit.getY() + 1) + ")" + " to " + "(" + (unit.getX()) +
+                                            ", " + unit.getY() + ")"));
                             return true;
                         }
                     }
@@ -206,9 +234,13 @@ public class GameField implements Iterable<Unit> {
                             unit.setX(x - 1);
 
                             unit.setSpeed(--speed);
-                            System.out.println(unit + " переместился из " + "(" + (unit.getX() + 1) +
-                                    ", " + unit.getY() + ")" + " в " + "(" + (unit.getX()) +
+                            System.out.println(unit + " move from " + "(" + (unit.getX() + 1) +
+                                    ", " + unit.getY() + ")" + " to " + "(" + (unit.getX()) +
                                     ", " + unit.getY() + ")");
+                            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.UNIT,
+                                    unit + " move from " + "(" + (unit.getX() + 1) +
+                                            ", " + unit.getY() + ")" + " to " + "(" + (unit.getX()) +
+                                            ", " + unit.getY() + ")"));
                             return true;
                         }
                     }
@@ -226,9 +258,13 @@ public class GameField implements Iterable<Unit> {
                             unit.setX(x + 1);
 
                             unit.setSpeed(--speed);
-                            System.out.println(unit + " переместился из " + "(" + (unit.getX() - 1) +
-                                    ", " + unit.getY() + ")" + " в " + "(" + (unit.getX()) +
+                            System.out.println(unit + " move from " + "(" + (unit.getX() - 1) +
+                                    ", " + unit.getY() + ")" + " to " + "(" + (unit.getX()) +
                                     ", " + unit.getY() + ")");
+                            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.UNIT,
+                                    unit + " move from " + "(" + (unit.getX() - 1) +
+                                            ", " + unit.getY() + ")" + " to " + "(" + (unit.getX()) +
+                                            ", " + unit.getY() + ")"));
                             return true;
                         }
                     }
@@ -236,6 +272,9 @@ public class GameField implements Iterable<Unit> {
             }
         }
         tiles[y][x].setUnit(temporaryRef);
+
+        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.UNIT,
+                unit + " stayed in place."));
 
         return false;
     }
@@ -262,7 +301,7 @@ public class GameField implements Iterable<Unit> {
     }
 
     public GameField copy() {
-        GameField newField = new GameField(this.getWidth(), this.getHeight());
+        GameField newField = new GameField(this.getWidth(), this.getHeight(), logger);
 
         for (int y = height - 1; y >= 0; y--) {
             for (int x = 0; x < width; x++) {

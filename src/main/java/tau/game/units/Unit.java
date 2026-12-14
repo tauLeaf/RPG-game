@@ -3,10 +3,14 @@ package tau.game.units;
 import tau.game.attribute.*;
 import tau.game.field.Tile;
 import tau.game.field.objects.*;
+import tau.game.logger.LogEvent;
+import tau.game.logger.LogLevelType;
+import tau.game.logger.LogSourceType;
 import tau.game.util.Identifier;
 import tau.game.util.Observable;
 import tau.game.util.Observer;
 
+import java.time.LocalDateTime;
 import java.time.LocalTime;
 import java.util.ArrayList;
 import java.util.List;
@@ -96,6 +100,8 @@ public abstract class Unit implements Observable {
     public void heal() {
         health.increaseAmount(baseHeal);
         System.out.println(this + " heal on " + baseHeal + ", and now its hp = " + health.getAmount());
+        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.WARNING, LogSourceType.USER,
+                "Unit not found. Unit heal has been stopped."));
     }
 
     public int collectResource(Tile tile) {
