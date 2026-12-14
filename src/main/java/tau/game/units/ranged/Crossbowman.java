@@ -1,12 +1,13 @@
 package tau.game.units.ranged;
 
 import tau.game.attribute.*;
+import tau.game.logger.Logger;
 import tau.game.units.Unit;
 import tau.game.units.UnitType;
 
 public class Crossbowman extends RangedUnit {
-    public Crossbowman(int x, int y) {
-        super(x, y);
+    public Crossbowman(int x, int y, Logger logger) {
+        super(x, y, logger);
 
         attack = new Attack(30);
         armor = new Armor(3);
@@ -14,8 +15,8 @@ public class Crossbowman extends RangedUnit {
         speed = 2;
     }
 
-    public Crossbowman(int x, int y, int attack, int armor, int health, int speed) {
-        super(x, y, attack, armor, health, speed);
+    public Crossbowman(int x, int y, int attack, int armor, int health, int speed, Logger logger) {
+        super(x, y, attack, armor, health, speed, logger);
     }
 
     @Override
@@ -30,7 +31,7 @@ public class Crossbowman extends RangedUnit {
 
     @Override
     public Unit copy() {
-        return new Crossbowman(x, y, attack.getAmount(), armor.getAmount(), health.getAmount(), speed);
+        return new Crossbowman(x, y, attack.getAmount(), armor.getAmount(), health.getAmount(), speed, logger);
     }
 
     @Override

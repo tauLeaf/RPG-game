@@ -4,8 +4,9 @@ import tau.game.logger.formatter.LogFormatter;
 
 public class ConsoleLogger implements Logger {
     @Override
-    public String log(LogEvent logEvent) {
-        return "";
+    public void log(LogEvent logEvent) {
+        System.out.println("[" + logEvent.getCurrentTimestamp() + "] [" + logEvent.getLogLevel() +
+                "] [" + logEvent.getSource() + "] " + logEvent.getMessage());
     }
 
     @Override

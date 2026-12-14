@@ -4,8 +4,8 @@ import tau.game.logger.formatter.LogFormatter;
 
 public class NullLogger implements Logger {
     @Override
-    public String log(LogEvent logEvent) {
-        return "";
+    public void log(LogEvent logEvent) {
+
     }
 
     @Override

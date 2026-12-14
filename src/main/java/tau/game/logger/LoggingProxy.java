@@ -7,8 +7,8 @@ public class LoggingProxy implements Logger {
     LogFormatter logFormatter;
 
     @Override
-    public String log(LogEvent logEvent) {
-        return "";
+    public void log(LogEvent logEvent) {
+
     }
 
     @Override

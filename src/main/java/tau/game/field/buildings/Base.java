@@ -36,7 +36,7 @@ public class Base extends Building implements Observer {
 
     private Logger logger;
 
-    public Base(int x, int y) {
+    public Base(int x, int y, Logger logger) {
         this.x = x;
         this.y = y;
         currentUnitAmount = 0;
@@ -50,7 +50,7 @@ public class Base extends Building implements Observer {
         healCost = 20;
 
         buildings = new ArrayList<>();
-
+        this.logger = logger;
     }
 
     public Base(int x, int y, int currentUnitAmount, int maxUnitAmount, int defenseLevel, int resources,
@@ -184,14 +184,14 @@ public class Base extends Building implements Observer {
         return false;
     }
 
-    public Unit createUnit(UnitType type, int x, int y) {
+    public Unit createUnit(UnitType type, int x, int y, Logger logger) {
         Unit unit = switch (type) {
-            case SWORDSMAN -> new SwordsmanFactory().createUnit(x, y);
-            case IRONCLAD -> new IroncladFactory().createUnit(x, y);
-            case CROSSBOWMAN -> new CrossbowmanFactory().createUnit(x, y);
-            case SCOUT -> new ScoutFactory().createUnit(x, y);
-            case CHARIOT -> new ChariotFactory().createUnit(x, y);
-            case HORSEMAN -> new HorsemanFactory().createUnit(x, y);
+            case SWORDSMAN -> new SwordsmanFactory().createUnit(x, y, logger);
+            case IRONCLAD -> new IroncladFactory().createUnit(x, y, logger);
+            case CROSSBOWMAN -> new CrossbowmanFactory().createUnit(x, y, logger);
+            case SCOUT -> new ScoutFactory().createUnit(x, y, logger);
+            case CHARIOT -> new ChariotFactory().createUnit(x, y, logger);
+            case HORSEMAN -> new HorsemanFactory().createUnit(x, y, logger);
         };
         currentUnitAmount++;
 

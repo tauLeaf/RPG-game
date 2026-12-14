@@ -6,7 +6,8 @@ public class Health {
 
     public Health(int amount) {
         if (amount < 0) {
-            throw new IllegalArgumentException("The value of the Health is < 0");
+            System.out.println("The value of the Health is < 0. Operation stopped");
+            return;
         }
         this.amount = amount;
         this.maxAmount = 100;
@@ -18,14 +19,16 @@ public class Health {
 
     public void increaseAmount(int amount) {
         if (amount < 0) {
-            throw new IllegalArgumentException("The value of the increase amount is < 0");
+            System.out.println("The value of the increase amount is < 0. Operation stopped");
+            return;
         }
         this.amount = Math.min(maxAmount, this.amount + amount);
     }
 
     public void decreaseAmount(int amount) {
         if (amount < 0) {
-            throw new IllegalArgumentException("The value of the decrease amount is < 0");
+            System.out.println("The value of the decrease amount is < 0. Operation stopped");
+            return;
         }
         if (amount > this.amount) {
             this.amount = 0;

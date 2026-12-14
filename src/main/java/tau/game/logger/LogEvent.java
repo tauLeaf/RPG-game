@@ -1,6 +1,7 @@
 package tau.game.logger;
 
 import java.time.LocalDateTime;
+import java.time.temporal.ChronoUnit;
 
 public class LogEvent {
     private LocalDateTime timestamp;
@@ -13,5 +14,22 @@ public class LogEvent {
         this.level = level;
         this.source = source;
         this.message = message;
+    }
+
+    public LocalDateTime getCurrentTimestamp() {
+        // cut nanoseconds
+        return timestamp.truncatedTo(ChronoUnit.SECONDS);
+    }
+
+    public LogLevelType getLogLevel() {
+        return level;
+    }
+
+    public LogSourceType getSource() {
+        return source;
+    }
+
+    public String getMessage() {
+        return message;
     }
 }

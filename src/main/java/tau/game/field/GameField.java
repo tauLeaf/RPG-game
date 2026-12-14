@@ -55,7 +55,7 @@ public class GameField implements Iterable<Unit> {
     public Tile getTile(int x, int y) {
         if (x < 0 || x >= width || y < 0 || y >= height) {
             logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.ERROR, LogSourceType.USER,
-                    "x, y are out of boundaries. getTile has been stopped."));
+                    "x, y are out of boundaries. getTile has been aborted."));
             throw new IllegalArgumentException("x, y are out of boundaries");
         }
         return tiles[y][x];
@@ -64,7 +64,7 @@ public class GameField implements Iterable<Unit> {
     public void setTile(Tile tile, int x, int y) {
         if (x >= width || x < 0 || y >= height || y < 0) {
             logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.ERROR, LogSourceType.USER,
-                    "x, y are out of boundaries. setTile has been stopped."));
+                    "x, y are out of boundaries. setTile has been aborted."));
             throw new IndexOutOfBoundsException("x,y in setTitle is not allow");
         }
         tiles[y][x] = tile;
@@ -81,7 +81,7 @@ public class GameField implements Iterable<Unit> {
     public NeutralObject getNeutralObjectAt(int x, int y) {
         if (x < 0 || x >= width || y < 0 || y >= height) {
             logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.ERROR, LogSourceType.USER,
-                    "x, y are out of boundaries. getNeutralObjectAt has been stopped."));
+                    "x, y are out of boundaries. getNeutralObjectAt has been aborted."));
             throw new IllegalArgumentException("x, y are out of boundaries");
         }
         return tiles[y][x].getObject();
@@ -90,7 +90,7 @@ public class GameField implements Iterable<Unit> {
     public void setNeutralObjectAt(NeutralObject object, int x, int y) {
         if (x < 0 || x >= width || y < 0 || y >= height) {
             logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.ERROR, LogSourceType.USER,
-                    "x, y are out of boundaries. setNeutralObjectAt has been stopped."));
+                    "x, y are out of boundaries. setNeutralObjectAt has been aborted."));
             throw new IllegalArgumentException("x, y are out of boundaries");
         }
         tiles[y][x].setObject(object);
@@ -99,10 +99,10 @@ public class GameField implements Iterable<Unit> {
     public Base createBase(int x, int y) {
         if (x >= width || x < 0 || y >= height || y < 0) {
             logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.ERROR, LogSourceType.USER,
-                    "x, y are out of boundaries. createBase has been stopped."));
+                    "x, y are out of boundaries. createBase has been aborted."));
             throw new IndexOutOfBoundsException("x,y in createBase is not allow");
         }
-        base = new Base(x, y);
+        base = new Base(x, y, logger);
         tiles[y][x].setBuilding(base);
         return base;
     }
@@ -129,7 +129,7 @@ public class GameField implements Iterable<Unit> {
     }
 
     public Unit createUnit(UnitType type, int x, int y) {
-        Unit unit = base.createUnit(type, x, y);
+        Unit unit = base.createUnit(type, x, y, logger);
         units.add(unit);
         tiles[y][x].setUnit(unit);
 

@@ -29,7 +29,7 @@ public class GameFacade {
         if (tokens.length == 0) {
             System.out.println("Empty command");
             logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.WARNING, LogSourceType.USER,
-                    "Command from user is empty"));
+                    "Command from user is empty. ProcessInput aborted."));
             return;
         }
 
@@ -49,54 +49,93 @@ public class GameFacade {
     }
 
     public void createFreeUnit(UnitType type, int x, int y) {
+        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
+                "create " + type + " at " + x + "," + y));
+
         mediator.createUnit(type, x, y);
     }
 
     public void produceUnit(UnitType type, int x, int y) {
+        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
+                "produce " + type + " at " + x + "," + y));
+
         mediator.produceUnit(type, x, y);
     }
 
     public void moveUnit(int unitId, Direction direction) {
+        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
+                "move unit " + unitId + " to " + direction));
+
         mediator.moveUnit(unitId, direction);
     }
 
     public void attack(int unitId, int targetId) {
+        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
+                "attack unit " + unitId + " target " + targetId));
+
         mediator.attack(unitId, targetId);
     }
 
     public void collectResource(int unitId, int x, int y) {
+        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
+                "collect unit " + unitId + " from " + x + "," + y));
+
         mediator.collectResource(unitId, x, y);
     }
 
     public void heal(int unitId) {
+        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
+                "heal unit " + unitId));
+
         mediator.heal(unitId);
     }
 
     public void buildBuilding(BuildingType type, int x, int y) {
+        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
+                "build " + type + " at " + x + "," + y));
+
         mediator.createBuilding(type, x, y);
     }
 
     public void research() {
+        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
+                "research in base (training_camp)"));
+
         mediator.research();
     }
 
     public void distributeResource(String act, int amount) {
+        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
+                "distribute " + act + " " + amount));
+
         mediator.distributeResource(act, amount);
     }
 
     public void getStats() {
+        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
+                "stats -- print all information"));
+
         mediator.getStats();
     }
 
     public void printUnitStats() {
+        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
+                "stats units -- print units information"));
+
         mediator.printUnitStats();
     }
 
     public void printBuildingStats() {
+        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
+                "stats building -- print buildings information"));
+
         mediator.printBuildingStats();
     }
 
     public void printResourceStats() {
+        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
+                "stats resource -- print resource information"));
+
         mediator.printResourceStats();
     }
 }

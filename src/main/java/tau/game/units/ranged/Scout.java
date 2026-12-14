@@ -1,12 +1,13 @@
 package tau.game.units.ranged;
 
 import tau.game.attribute.*;
+import tau.game.logger.Logger;
 import tau.game.units.Unit;
 import tau.game.units.UnitType;
 
 public class Scout extends RangedUnit {
-    public Scout(int x, int y) {
-        super(x, y);
+    public Scout(int x, int y, Logger logger) {
+        super(x, y, logger);
 
         attack = new Attack(15);
         armor = new Armor(3);
@@ -14,8 +15,8 @@ public class Scout extends RangedUnit {
         speed = 3;
     }
 
-    public Scout(int x, int y, int attack, int armor, int health, int speed) {
-        super(x, y, attack, armor, health, speed);
+    public Scout(int x, int y, int attack, int armor, int health, int speed, Logger logger) {
+        super(x, y, attack, armor, health, speed, logger);
     }
 
     @Override
@@ -30,7 +31,7 @@ public class Scout extends RangedUnit {
 
     @Override
     public Unit copy() {
-        return new Scout(x, y, attack.getAmount(), armor.getAmount(), health.getAmount(), speed);
+        return new Scout(x, y, attack.getAmount(), armor.getAmount(), health.getAmount(), speed, logger);
     }
 
     @Override

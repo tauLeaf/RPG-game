@@ -6,6 +6,7 @@ import tau.game.field.objects.*;
 import tau.game.logger.LogEvent;
 import tau.game.logger.LogLevelType;
 import tau.game.logger.LogSourceType;
+import tau.game.logger.Logger;
 import tau.game.util.Identifier;
 import tau.game.util.Observable;
 import tau.game.util.Observer;
@@ -25,14 +26,16 @@ public abstract class Unit implements Observable {
     private static final UnitTypeInfo unitTypeInfo = new UnitTypeInfo();
     protected int x;
     protected int y;
+    protected Logger logger;
 
     private List<Observer> observers = new ArrayList<>();
 
-    public Unit(int x, int y) {
+    public Unit(int x, int y, Logger logger) {
         this.x = x;
         this.y = y;
         this.id = Identifier.generateId();
         this.baseHeal = 10;
+        this.logger = logger;
     }
 
     public Health getHealth() {
@@ -70,6 +73,8 @@ public abstract class Unit implements Observable {
 
     public void setX(int x) {
         if (x < 0) {
+            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.ERROR, LogSourceType.USER,
+                    "x in setX Unit is < 0. Operation aborted"));
             throw new IllegalArgumentException("x in setX Unit is < 0");
         }
         this.x = x;
@@ -77,6 +82,8 @@ public abstract class Unit implements Observable {
 
     public void setY(int y) {
         if (y < 0) {
+            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.ERROR, LogSourceType.USER,
+                    "y in setY Unit is < 0. Operation aborted"));
             throw new IllegalArgumentException("y in setY Unit is < 0");
         }
         this.y = y;
@@ -94,14 +101,18 @@ public abstract class Unit implements Observable {
             notifyObjects(new UnitEvent(EventType.DAMAGED, id, finalDamage, LocalTime.now()));
         }
 
-        System.out.println(this + " take " + finalDamage + ", and now its hp = " + health.getAmount());
+        System.out.println(this + " take " + finalDamage + ", hp=" + health.getAmount());
+        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.COMBAT,
+                this + " take " + finalDamage + ", hp=" + health.getAmount()  +
+                ". ReceiveDamage finished successfully."));
     }
 
     public void heal() {
         health.increaseAmount(baseHeal);
-        System.out.println(this + " heal on " + baseHeal + ", and now its hp = " + health.getAmount());
-        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.WARNING, LogSourceType.USER,
-                "Unit not found. Unit heal has been stopped."));
+
+        System.out.println(this + " heal on " + baseHeal + ", now hp = " + health.getAmount());
+        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.COMBAT,
+                this + " heal on " + baseHeal + ", hp=" + health.getAmount()));
     }
 
     public int collectResource(Tile tile) {
@@ -116,6 +127,8 @@ public abstract class Unit implements Observable {
             case Resource resource -> 50;
             default -> {
                 System.out.println("Invalid resource");
+                logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.WARNING, LogSourceType.UNIT,
+                        "Invalid resource. Collect resource returns 0"));
                 yield 0;
             }
         };
