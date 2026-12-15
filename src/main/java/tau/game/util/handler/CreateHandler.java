@@ -8,6 +8,7 @@ import tau.game.logger.Logger;
 import tau.game.units.UnitType;
 import tau.game.util.command.CreateUnitCommand;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.Arrays;
 
@@ -18,7 +19,7 @@ public class CreateHandler extends Handler {
     //create <unitType> at <x>,<y>
 
     @Override
-    public void handle(String[] input) {
+    public void handle(String[] input) throws IOException {
         if (input[0].equals("create")) {
             if (input.length != 4) {
                 System.out.println("CreateCommand doesn't have enough arguments");

@@ -7,7 +7,7 @@ import tau.game.units.UnitType;
 
 public class Ironclad extends Infantry {
     public Ironclad(int x, int y, Logger logger) {
-        super(x, y, logger);
+        super(UnitType.IRONCLAD, x, y, logger);
 
         attack = new Attack(30);
         armor = new Armor(3);

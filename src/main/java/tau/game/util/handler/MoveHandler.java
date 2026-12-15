@@ -8,6 +8,7 @@ import tau.game.logger.LogSourceType;
 import tau.game.logger.Logger;
 import tau.game.util.command.MoveUnitCommand;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
 
 public class MoveHandler extends Handler {
@@ -17,7 +18,7 @@ public class MoveHandler extends Handler {
 
     //move unit <id> to <direction>
     @Override
-    public void handle(String[] input) {
+    public void handle(String[] input) throws IOException {
         if (input[0].equals("move")) {
             if (input.length != 5) {
                 System.out.println("MoveCommand doesn't have enough arguments");

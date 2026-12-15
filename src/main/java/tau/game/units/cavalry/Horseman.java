@@ -7,7 +7,7 @@ import tau.game.units.UnitType;
 
 public class Horseman extends Cavalry {
     public Horseman(int x, int y, Logger logger) {
-        super(x, y, logger);
+        super(UnitType.HORSEMAN, x, y, logger);
 
         attack = new Attack(15);
         armor = new Armor(3);

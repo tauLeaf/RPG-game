@@ -7,7 +7,7 @@ import tau.game.units.UnitType;
 
 public class Crossbowman extends RangedUnit {
     public Crossbowman(int x, int y, Logger logger) {
-        super(x, y, logger);
+        super(UnitType.CROSSBOWMAN, x, y, logger);
 
         attack = new Attack(30);
         armor = new Armor(3);

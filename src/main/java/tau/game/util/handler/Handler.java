@@ -4,6 +4,8 @@ import tau.game.GameFacade;
 import tau.game.logger.LogLevelType;
 import tau.game.logger.Logger;
 
+import java.io.IOException;
+
 public abstract class Handler {
     protected Handler next;
     protected GameFacade facade;
@@ -14,7 +16,7 @@ public abstract class Handler {
         this.logger = logger;
     }
 
-    public abstract void handle(String[] input);
+    public abstract void handle(String[] input) throws IOException;
 
     public Handler setNext(Handler next) {
         this.next = next;

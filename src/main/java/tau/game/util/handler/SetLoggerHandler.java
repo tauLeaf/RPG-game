@@ -6,6 +6,7 @@ import tau.game.units.UnitType;
 import tau.game.util.command.CreateUnitCommand;
 import tau.game.util.command.SetLoggerCommand;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.Arrays;
 
@@ -16,7 +17,7 @@ public class SetLoggerHandler extends Handler {
     //set_logger <loggerType> <fileName>
 
     @Override
-    public void handle(String[] input) {
+    public void handle(String[] input) throws IOException {
         if (input[0].equals("set_logger")) {
             if (input.length != 2 && input.length != 3) {
                 System.out.println("SetLoggerCommand doesn't have enough arguments");

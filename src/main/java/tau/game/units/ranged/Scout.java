@@ -7,7 +7,7 @@ import tau.game.units.UnitType;
 
 public class Scout extends RangedUnit {
     public Scout(int x, int y, Logger logger) {
-        super(x, y, logger);
+        super(UnitType.SCOUT, x, y, logger);
 
         attack = new Attack(15);
         armor = new Armor(3);

@@ -65,6 +65,34 @@ public abstract class Unit implements Observable {
         return this.x;
     }
 
+    public void setType(UnitType type) {
+        this.type = type;
+    }
+
+    public void setHealth(Health health) {
+        this.health = health;
+    }
+
+    public void setAttack(Attack attack) {
+        this.attack = attack;
+    }
+
+    public void setArmor(Armor armor) {
+        this.armor = armor;
+    }
+
+    public void setBaseHeal(int baseHeal) {
+        this.baseHeal = baseHeal;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public void setLogger(Logger logger) {
+        this.logger = logger;
+    }
+
     public void setSpeed(int speed) {
         if (speed < 0) {
             this.speed = 0;

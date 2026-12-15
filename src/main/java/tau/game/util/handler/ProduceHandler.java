@@ -9,6 +9,7 @@ import tau.game.units.UnitType;
 import tau.game.util.command.CreateUnitCommand;
 import tau.game.util.command.ProduceUnitCommand;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.Arrays;
 
@@ -19,7 +20,7 @@ public class ProduceHandler extends Handler {
 
     //produce <unitType> at <x>,<y>
     @Override
-    public void handle(String[] input) {
+    public void handle(String[] input) throws IOException {
         if (input[0].equals("produce")) {
             if (input.length != 4) {
                 System.out.println("Produce command doesn't have enough arguments");

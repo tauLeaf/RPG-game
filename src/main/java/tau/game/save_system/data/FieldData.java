@@ -33,7 +33,11 @@ public class FieldData {
         this.width = width;
     }
 
-    public void setTiles(Tile[][] tiles) {
+    public void setTiles(int[][] tiles) {
+        this.tiles = tiles;
+    }
+
+    public void tilesToInt(Tile[][] tiles) {
         this.tiles = new int[height][width];
 
         for (int y = 0; y < height; y++) {

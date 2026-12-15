@@ -7,6 +7,7 @@ import tau.game.logger.LogSourceType;
 import tau.game.logger.Logger;
 import tau.game.util.command.HelpCommand;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
 
 public class HelpHandler extends Handler {
@@ -16,7 +17,7 @@ public class HelpHandler extends Handler {
 
     //help
     @Override
-    public void handle(String[] input) {
+    public void handle(String[] input) throws IOException {
         if (input[0].equals("help")) {
             HelpCommand helpCommand = new HelpCommand(facade);
             helpCommand.execute();

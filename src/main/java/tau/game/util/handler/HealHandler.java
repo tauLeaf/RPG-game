@@ -9,6 +9,7 @@ import tau.game.logger.Logger;
 import tau.game.util.command.HealCommand;
 import tau.game.util.command.MoveUnitCommand;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
 
 public class HealHandler extends Handler {
@@ -18,7 +19,7 @@ public class HealHandler extends Handler {
 
     //heal unit <id>
     @Override
-    public void handle(String[] input) {
+    public void handle(String[] input) throws IOException {
         if (input[0].equals("heal")) {
             if (input.length != 3) {
                 System.out.println("Heal command doesn't have enough arguments");

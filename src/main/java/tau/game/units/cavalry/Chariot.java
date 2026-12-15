@@ -7,7 +7,7 @@ import tau.game.units.UnitType;
 
 public class Chariot extends Cavalry {
     public Chariot(int x, int y, Logger logger) {
-        super(x, y, logger);
+        super(UnitType.CHARIOT, x, y, logger);
 
         attack = new Attack(35);
         armor = new Armor(3);

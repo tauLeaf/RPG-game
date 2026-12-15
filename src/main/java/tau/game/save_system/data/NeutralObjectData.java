@@ -7,6 +7,22 @@ public class NeutralObjectData {
     private int x;
     private int y;
 
+    public String getStrategy() {
+        return strategy;
+    }
+
+    public void setStrategy(String strategy) {
+        this.strategy = strategy;
+    }
+
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
+    }
+
     public void setStrategy(InteractionStrategy strategy) {
         this.strategy = strategy.toString();
     }

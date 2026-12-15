@@ -12,6 +12,8 @@ public class Tile {
     private NeutralObject object;
     private Building building;
 
+    public Tile() {}
+
     public Tile(Unit unit) {
         this.unit = unit;
         this.terrain = new Flat();

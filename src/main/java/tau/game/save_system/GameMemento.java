@@ -12,7 +12,7 @@ public class GameMemento {
     private List<NeutralObjectData> neutralObjectData;
     private GameProgressData gameProgressData;
     private int version;
-    private int checksum;
+    private long checksum;
 
     public void setUnitsData(List<UnitData> unitsData) {
         this.unitsData = unitsData;
@@ -38,7 +38,7 @@ public class GameMemento {
         this.version = version;
     }
 
-    public void setChecksum(int checksum) {
+    public void setChecksum(long checksum) {
         this.checksum = checksum;
     }
 
@@ -66,7 +66,7 @@ public class GameMemento {
         return version;
     }
 
-    public int getChecksum() {
+    public long getChecksum() {
         return checksum;
     }
 

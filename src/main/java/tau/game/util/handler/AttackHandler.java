@@ -7,6 +7,7 @@ import tau.game.logger.LogSourceType;
 import tau.game.logger.Logger;
 import tau.game.util.command.AttackCommand;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
 
 public class AttackHandler extends Handler {
@@ -16,7 +17,7 @@ public class AttackHandler extends Handler {
 
     //attack unit <id> target <id>
     @Override
-    public void handle(String[] input) {
+    public void handle(String[] input) throws IOException {
         if (input[0].equals("attack")) {
             if (input.length != 5) {
                 System.out.println("AttackCommand doesn't have enough arguments");

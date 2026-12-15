@@ -8,6 +8,7 @@ import tau.game.logger.Logger;
 import tau.game.util.command.SetFormatterCommand;
 import tau.game.util.command.SetLoggerCommand;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
 
 public class SetFormatterHandler extends Handler {
@@ -17,7 +18,7 @@ public class SetFormatterHandler extends Handler {
     //set_format <formatType>
 
     @Override
-    public void handle(String[] input) {
+    public void handle(String[] input) throws IOException {
         if (input[0].equals("set_format")) {
             if (input.length != 2) {
                 System.out.println("SetFormatterCommand doesn't have enough arguments");

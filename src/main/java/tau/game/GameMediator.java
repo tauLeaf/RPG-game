@@ -59,6 +59,10 @@ public class GameMediator {
         base = field.createBase(x, y);
     }
 
+    public Base getBase() {
+        return base;
+    }
+
     public void createBuilding(BuildingType type, int x, int y) {
         field.createBuilding(type, x, y);
     }

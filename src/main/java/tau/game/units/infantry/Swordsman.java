@@ -7,7 +7,7 @@ import tau.game.units.UnitType;
 
 public class Swordsman extends Infantry {
     public Swordsman(int x, int y, Logger logger) {
-        super(x, y, logger);
+        super(UnitType.SWORDSMAN, x, y, logger);
 
         attack = new Attack(25);
         armor = new Armor(3);

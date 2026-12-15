@@ -87,6 +87,10 @@ public class GameField implements Iterable<Unit> {
         return units;
     }
 
+    public void setUnits(List<Unit> units) {
+        this.units = units;
+    }
+
     public List<NeutralObject> getNeutralObjects() {
         List<NeutralObject> neutralObjects = new ArrayList<>();
 
@@ -158,6 +162,15 @@ public class GameField implements Iterable<Unit> {
             return unit;
         }
         return null;
+    }
+
+    public void setUnit(Unit unit, int x, int y) {
+        if (x >= width || x < 0 || y >= height || y < 0) {
+            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.ERROR, LogSourceType.USER,
+                    "x, y are out of boundaries. setUnit has been aborted."));
+            throw new IndexOutOfBoundsException("x,y in setUnit is not allow");
+        }
+        tiles[y][x].setUnit(unit);
     }
 
     public Unit createUnit(UnitType type, int x, int y) {
@@ -364,7 +377,7 @@ public class GameField implements Iterable<Unit> {
         FieldData fieldData = new FieldData();
         fieldData.setWidth(width);
         fieldData.setHeight(height);
-        fieldData.setTiles(tiles);
+        fieldData.tilesToInt(tiles);
 
         return fieldData;
     }

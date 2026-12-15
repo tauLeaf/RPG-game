@@ -10,6 +10,7 @@ import tau.game.logger.Logger;
 import tau.game.util.command.BuildBuildingCommand;
 import tau.game.util.command.MoveUnitCommand;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.Arrays;
 
@@ -20,7 +21,7 @@ public class BuildHandler extends Handler {
 
     //build <buildingType> at <x>,<y>
     @Override
-    public void handle(String[] input) {
+    public void handle(String[] input) throws IOException {
         if (input[0].equals("build")) {
             if (input.length != 4) {
                 System.out.println("BuildCommand doesn't have enough arguments");

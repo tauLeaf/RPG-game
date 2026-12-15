@@ -9,6 +9,7 @@ import tau.game.units.UnitType;
 import tau.game.util.command.CreateUnitCommand;
 import tau.game.util.command.ResearchCommand;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
 
 public class ResearchHandler extends Handler {
@@ -18,7 +19,7 @@ public class ResearchHandler extends Handler {
 
     //research
     @Override
-    public void handle(String[] input) {
+    public void handle(String[] input) throws IOException {
         if (input[0].equals("research")) {
             if (input.length != 1) {
                 System.out.println("Research command doesn't have enough arguments");

@@ -22,6 +22,42 @@ public class UnitData {
     private int x;
     private int y;
 
+    public UnitType getType() {
+        return type;
+    }
+
+    public int getHealth() {
+        return health;
+    }
+
+    public int getAttack() {
+        return attack;
+    }
+
+    public int getArmor() {
+        return armor;
+    }
+
+    public int getBaseHeal() {
+        return baseHeal;
+    }
+
+    public int getSpeed() {
+        return speed;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public int getX() {
+        return x;
+    }
+
+    public int getY() {
+        return y;
+    }
+
     public void setType(UnitType type) {
         this.type = type;
     }

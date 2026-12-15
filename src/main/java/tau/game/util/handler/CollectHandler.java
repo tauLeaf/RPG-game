@@ -9,6 +9,7 @@ import tau.game.logger.Logger;
 import tau.game.util.command.CollectResourceCommand;
 import tau.game.util.command.MoveUnitCommand;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.Arrays;
 
@@ -19,7 +20,7 @@ public class CollectHandler extends Handler {
 
     //collect unit <id> from <x>,<y>
     @Override
-    public void handle(String[] input) {
+    public void handle(String[] input) throws IOException {
         if (input[0].equals("collect")) {
             if (input.length != 5) {
                 System.out.println("Collect Command doesn't have enough arguments");

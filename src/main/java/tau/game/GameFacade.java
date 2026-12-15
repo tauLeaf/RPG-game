@@ -1,27 +1,33 @@
 package tau.game;
 
+import com.fasterxml.jackson.core.JsonProcessingException;
 import tau.game.attribute.Direction;
 import tau.game.field.buildings.BuildingType;
 import tau.game.logger.*;
+import tau.game.save_system.GameEngine;
+import tau.game.save_system.GameLoader;
 import tau.game.save_system.GameMemento;
+import tau.game.save_system.GameSaver;
 import tau.game.units.Unit;
 import tau.game.units.UnitType;
 import tau.game.util.GameFieldDraw;
 import tau.game.util.command.HelpCommand;
 import tau.game.util.handler.*;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
 
 public class GameFacade {
     private GameMediator mediator;
     private LoggingProxy logger;
+    private GameEngine gameEngine;
 
     public GameFacade(GameMediator mediator, LoggingProxy logger) {
         this.mediator = mediator;
         this.logger = logger;
     }
 
-    public void processInput(String input) {
+    public void processInput(String input) throws IOException {
         String[] tokens = input.split(" ");
 
         if (tokens.length == 0) {
@@ -149,5 +155,19 @@ public class GameFacade {
         logger.setFormatterFromString(formatterType);
     }
 
+    public void save(String fileName) throws JsonProcessingException {
+        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
+                "save " + fileName));
 
+        gameEngine = new GameEngine(mediator.getField(), mediator.getBase(), logger);
+        GameSaver.save(gameEngine, fileName, logger);
+    }
+
+    public void load(String fileName) throws IOException {
+        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER,
+                "load " + fileName));
+
+        gameEngine = new GameEngine(mediator.getField(), mediator.getBase(), logger);
+        gameEngine.restore(GameLoader.load(fileName, logger));
+    }
 }
