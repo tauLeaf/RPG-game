@@ -10,4 +10,9 @@ public class HealthRestoreStrategy implements InteractionStrategy {
         unit.getHealth().increaseAmount(HEALTH_RESTORE);
         return unit + " heal on " + HEALTH_RESTORE + "; health=" + unit.getHealth().getAmount();
     }
+
+    @Override
+    public String toString() {
+        return "HealthRestoreStrategy";
+    }
 }

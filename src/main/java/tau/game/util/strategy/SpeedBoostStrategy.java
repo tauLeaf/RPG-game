@@ -10,4 +10,9 @@ public class SpeedBoostStrategy implements InteractionStrategy {
         unit.setSpeed(unit.getSpeed() + SPEED_BOOST);
         return unit + " speed up on " + SPEED_BOOST + "; speed=" + unit.getSpeed();
     }
+
+    @Override
+    public String toString() {
+        return "SpeedBoostStrategy";
+    }
 }

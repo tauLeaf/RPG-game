@@ -18,9 +18,30 @@ import java.util.Scanner;
 
 public class Main {
     public static void main(String[] args) throws IOException {
-        ScriptN3.script1();
-        ScriptN3.script2();
-        ScriptN3.script3();
-        ScriptN3.script4();
+        LoggingProxy logger = new LoggingProxy();
+
+        logger.setLoggerFromString("console", "game.log");
+        logger.setFormatterFromString("text");
+
+        logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.INFO, LogSourceType.USER, "message"));
+
+        GameMediator mediator = new GameMediator(8, 8, logger);
+        mediator.createBase(0, 0);
+
+        GameFacade facade = new GameFacade(mediator, logger);
+
+        GameFieldDraw.drawField(mediator);
+
+        Scanner scanner = new Scanner(System.in);
+        String input = "";
+
+        while (!input.equals("exit")) {
+            System.out.print("input: ");
+            input = scanner.nextLine();
+
+            facade.processInput(input);
+
+            GameFieldDraw.drawField(mediator);
+        }
     }
 }

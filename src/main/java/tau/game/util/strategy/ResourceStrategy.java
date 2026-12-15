@@ -16,4 +16,9 @@ public class ResourceStrategy implements InteractionStrategy {
         unit.collectResource(tile);
         return unit + " found " + RESOURCE_AMOUNT + " resource";
     }
+
+    @Override
+    public String toString() {
+        return "ResourceStrategy";
+    }
 }

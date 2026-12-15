@@ -10,4 +10,9 @@ public class AttackBoostStrategy implements InteractionStrategy {
         unit.getAttack().increaseAmount(ATTACK_BOOST);
         return unit + " increase attack on " + ATTACK_BOOST + "; attack=" + unit.getAttack().getAmount();
     }
+
+    @Override
+    public String toString() {
+        return "AttackBoostStrategy";
+    }
 }

@@ -7,6 +7,7 @@ import tau.game.logger.LogEvent;
 import tau.game.logger.LogLevelType;
 import tau.game.logger.LogSourceType;
 import tau.game.logger.Logger;
+import tau.game.save_system.data.UnitData;
 import tau.game.util.Identifier;
 import tau.game.util.Observable;
 import tau.game.util.Observer;
@@ -17,9 +18,10 @@ import java.util.ArrayList;
 import java.util.List;
 
 public abstract class Unit implements Observable {
+    protected UnitType type;
     protected Health health;
-    protected Armor armor;
     protected Attack attack;
+    protected Armor armor;
     protected int baseHeal;
     protected int speed;
     protected int id;
@@ -30,7 +32,8 @@ public abstract class Unit implements Observable {
 
     private List<Observer> observers = new ArrayList<>();
 
-    public Unit(int x, int y, Logger logger) {
+    public Unit(UnitType type, int x, int y, Logger logger) {
+        this.type = type;
         this.x = x;
         this.y = y;
         this.id = Identifier.generateId();
@@ -158,5 +161,21 @@ public abstract class Unit implements Observable {
         for (Observer observer : observers) {
             observer.onUnitEvent(event);
         }
+    }
+
+    public UnitData getUnitData() {
+        UnitData unitData = new UnitData();
+
+        unitData.setArmor(armor.getAmount());
+        unitData.setAttack(attack.getAmount());
+        unitData.setHealth(health.getAmount());
+        unitData.setId(id);
+        unitData.setType(type);
+        unitData.setBaseHeal(baseHeal);
+        unitData.setSpeed(speed);
+        unitData.setX(x);
+        unitData.setY(y);
+
+        return unitData;
     }
 }

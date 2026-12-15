@@ -4,6 +4,8 @@ import tau.game.logger.LogEvent;
 import tau.game.logger.LogLevelType;
 import tau.game.logger.LogSourceType;
 import tau.game.logger.Logger;
+import tau.game.save_system.data.BaseData;
+import tau.game.save_system.data.UnitData;
 import tau.game.units.EventType;
 import tau.game.units.UnitEvent;
 import tau.game.util.Observer;
@@ -53,16 +55,23 @@ public class Base extends Building implements Observer {
         this.logger = logger;
     }
 
-    public Base(int x, int y, int currentUnitAmount, int maxUnitAmount, int defenseLevel, int resources,
-                ArrayList<Building> buildings) {
+    public Base(int x, int y, int currentUnitAmount, int maxUnitAmount, int defenseLevel, int resourceAmount,
+                int storageResourceAmount, boolean canResearch, int researchLevel, int researchCost, int healCost,
+                ArrayList<Building> buildings, Logger logger) {
         this.x = x;
         this.y = y;
         this.currentUnitAmount = currentUnitAmount;
         this.maxUnitAmount = maxUnitAmount;
         this.defenseLevel = defenseLevel;
-        this.resourceAmount = resources;
+        this.resourceAmount = resourceAmount;
+        this.storageResourceAmount = storageResourceAmount;
+        this.canResearch = canResearch;
+        this.researchLevel = researchLevel;
+        this.researchCost = researchCost;
+        this.healCost = healCost;
 
         this.buildings = buildings;
+        this.logger = logger;
     }
 
     public int getY() {
@@ -313,11 +322,31 @@ public class Base extends Building implements Observer {
 
     @Override
     public Base copy() {
-        return new Base(x, y, currentUnitAmount, maxUnitAmount, defenseLevel, resourceAmount, buildings);
+        return new Base(x, y, currentUnitAmount, maxUnitAmount, defenseLevel, resourceAmount, storageResourceAmount,
+                canResearch, researchLevel, researchCost, healCost, buildings, logger);
     }
 
     @Override
     public String toString() {
         return "Base, id=" + id + ", (" + x + ", " + y + ")";
+    }
+
+    public BaseData getBaseData() {
+        BaseData baseData = new BaseData();
+
+        baseData.setX(x);
+        baseData.setY(y);
+        baseData.setCurrentUnitAmount(currentUnitAmount);
+        baseData.setMaxUnitAmount(maxUnitAmount);
+        baseData.setDefenseLevel(defenseLevel);
+        baseData.setResourceAmount(resourceAmount);
+        baseData.setStorageResourceAmount(storageResourceAmount);
+        baseData.setCanResearch(canResearch);
+        baseData.setResearchLevel(researchLevel);
+        baseData.setResearchCost(researchCost);
+        baseData.setHealCost(healCost);
+        baseData.setId(id);
+
+        return baseData;
     }
 }

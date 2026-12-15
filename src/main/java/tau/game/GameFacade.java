@@ -3,6 +3,7 @@ package tau.game;
 import tau.game.attribute.Direction;
 import tau.game.field.buildings.BuildingType;
 import tau.game.logger.*;
+import tau.game.save_system.GameMemento;
 import tau.game.units.Unit;
 import tau.game.units.UnitType;
 import tau.game.util.GameFieldDraw;
@@ -42,6 +43,8 @@ public class GameFacade {
                 .setNext(new DistributeHandler(this, logger))
                 .setNext(new SetLoggerHandler(this, null))
                 .setNext(new SetFormatterHandler(this, null))
+                .setNext(new SaveHandler(this, logger))
+                .setNext(new LoadHandler(this, logger))
                 .setNext(new StatsHandler(this, logger));
 
         handler.handle(tokens);
@@ -139,11 +142,12 @@ public class GameFacade {
     }
 
     public void setLogger(String loggerType, String fileName) {
-        //TODO: add fileName function
         logger.setLoggerFromString(loggerType, fileName);
     }
 
     public void setFormatter(String formatterType) {
         logger.setFormatterFromString(formatterType);
     }
+
+
 }

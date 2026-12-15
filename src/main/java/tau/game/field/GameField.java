@@ -11,6 +11,7 @@ import tau.game.logger.LogEvent;
 import tau.game.logger.LogLevelType;
 import tau.game.logger.LogSourceType;
 import tau.game.logger.Logger;
+import tau.game.save_system.data.FieldData;
 import tau.game.units.Unit;
 import tau.game.units.UnitType;
 import tau.game.util.GameFieldIterator;
@@ -52,6 +53,10 @@ public class GameField implements Iterable<Unit> {
         return height;
     }
 
+    public Logger getLogger() {
+        return logger;
+    }
+
     public Tile getTile(int x, int y) {
         if (x < 0 || x >= width || y < 0 || y >= height) {
             logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.ERROR, LogSourceType.USER,
@@ -78,6 +83,23 @@ public class GameField implements Iterable<Unit> {
         return new TerrainProxy(tiles[y][x].getTerrain());
     }
 
+    public List<Unit> getUnits() {
+        return units;
+    }
+
+    public List<NeutralObject> getNeutralObjects() {
+        List<NeutralObject> neutralObjects = new ArrayList<>();
+
+        for (int y = 0; y < height; y++) {
+            for (int x = 0; x < width; x++) {
+                if (tiles[y][x].getObject() != null) {
+                    neutralObjects.add(tiles[y][x].getObject());
+                }
+            }
+        }
+        return neutralObjects;
+    }
+
     public NeutralObject getNeutralObjectAt(int x, int y) {
         if (x < 0 || x >= width || y < 0 || y >= height) {
             logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.ERROR, LogSourceType.USER,
@@ -94,6 +116,16 @@ public class GameField implements Iterable<Unit> {
             throw new IllegalArgumentException("x, y are out of boundaries");
         }
         tiles[y][x].setObject(object);
+    }
+
+    public void setBase(Base base, int x, int y) {
+        if (x >= width || x < 0 || y >= height || y < 0) {
+            logger.log(new LogEvent(LocalDateTime.now(), LogLevelType.ERROR, LogSourceType.USER,
+                    "x, y are out of boundaries. setBase has been aborted."));
+            throw new IndexOutOfBoundsException("x,y in setBase is not allow");
+        }
+        this.base = base;
+        tiles[y][x].setBuilding(base);
     }
 
     public Base createBase(int x, int y) {
@@ -326,5 +358,14 @@ public class GameField implements Iterable<Unit> {
     @Override
     public Iterator<Unit> iterator() {
         return new GameFieldIterator(this);
+    }
+
+    public FieldData getFieldData() {
+        FieldData fieldData = new FieldData();
+        fieldData.setWidth(width);
+        fieldData.setHeight(height);
+        fieldData.setTiles(tiles);
+
+        return fieldData;
     }
 }
